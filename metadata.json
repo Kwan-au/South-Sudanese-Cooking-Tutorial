@@ -1,0 +1,6 @@
+{
+  "name": "South Sudanese Cooking Tutorial",
+  "description": "An interactive step-by-step video tutorial and cooking simulator featuring traditional South Sudanese recipes, ingredients, substitutions, and an AI cooking companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

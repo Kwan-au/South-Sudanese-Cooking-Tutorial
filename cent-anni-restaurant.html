@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cent Anni | Italian Restaurant &amp; Pizzeria — Oakleigh East</title>
+<meta name="description" content="Cent Anni — modern Italian restaurant &amp; wood-fired pizzeria in Oakleigh East, Melbourne. Order delivery online or reserve a table." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind (CDN build for a single self-contained file; see build notes at the bottom of the page) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['"Inter"', 'ui-sans-serif', 'sans-serif'],
+        },
+        colors: {
+          terracotta: {
+            50:  '#FCEEE7', 100: '#F8D9C7', 200: '#F0B393', 300: '#E48D63',
+            400: '#D06D3F', 500: '#C1502E', 600: '#A23F22', 700: '#7E301A',
+            800: '#5C2314', 900: '#3B160D',
+          },
+          olive: {
+            50:  '#F5F6EE', 100: '#E8EAD4', 200: '#D2D6A9', 300: '#B7BD7C',
+            400: '#93994F', 500: '#6E7A3B', 600: '#5A6430', 700: '#454C25',
+            800: '#30351A', 900: '#1C1F0F',
+          },
+          cream: {
+            50: '#FFFEFB', 100: '#FDF8EE', 200: '#FBF0DC', 300: '#F5E4C0',
+            400: '#EBD39B', 500: '#DEBD79',
+          },
+        },
+        boxShadow: {
+          soft: '0 10px 40px -12px rgba(59, 22, 13, 0.25)',
+          lift: '0 20px 45px -15px rgba(59, 22, 13, 0.35)',
+        },
+        keyframes: {
+          kenburns: { '0%': { transform: 'scale(1)' }, '100%': { transform: 'scale(1.12)' } },
+          floatY: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        },
+        animation: {
+          kenburns: 'kenburns 18s ease-out forwards',
+          floatY: 'floatY 5s ease-in-out infinite',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+
+  /* Reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Thin, elegant scrollbar for the cart panel */
+  .thin-scroll::-webkit-scrollbar { width: 6px; }
+  .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+  .thin-scroll::-webkit-scrollbar-thumb { background: rgba(193,80,46,0.45); border-radius: 9999px; }
+
+  /* Modal / sidebar transitions */
+  .panel-enter { transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .3s ease; }
+  .backdrop-enter { transition: opacity .3s ease; }
+
+  /* Menu tab underline */
+  .tab-active { color: #C1502E; }
+  html.dark .tab-active { color: #E48D63; }
+  .tab-active::after { content: ''; display: block; height: 2px; margin-top: 6px; background: currentColor; border-radius: 9999px; }
+
+  /* Date input theming */
+  input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; }
+  html.dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+  /* Custom radio/checkbox accent */
+  input[type="radio"], input[type="checkbox"] { accent-color: #C1502E; }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #E48D63, #DEBD79);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  [data-lightbox-img] { cursor: zoom-in; }
+</style>
+</head>
+
+<body class="bg-cream-50 text-stone-800 dark:bg-stone-950 dark:text-cream-100 antialiased transition-colors duration-300">
+
+<!-- ============ PROMO BAR ============ -->
+<div id="promo-bar" class="relative bg-terracotta-700 text-cream-50 text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-center gap-2 text-center">
+    <span>🍕 Free garlic bread on delivery orders over <strong>$60</strong> — order online today.</span>
+  </div>
+  <button id="promo-close" aria-label="Dismiss banner" class="absolute right-3 top-1/2 -translate-y-1/2 text-cream-100/80 hover:text-white text-lg leading-none">&times;</button>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="sticky top-0 z-40 bg-cream-50/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-terracotta-100 dark:border-stone-800 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 md:h-20 transition-all duration-300">
+    <a href="#top" class="flex items-center gap-2 shrink-0">
+      <span class="font-display text-2xl md:text-3xl font-bold text-terracotta-600 dark:text-terracotta-300">Cent&nbsp;Anni</span>
+      <span class="hidden sm:inline-block text-[10px] tracking-[0.25em] uppercase text-olive-600 dark:text-olive-300 border-l border-olive-300 dark:border-olive-700 pl-2 ml-1">Ristorante &amp; Pizzeria</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8 font-medium text-sm">
+      <a href="#menu" class="hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-colors">Menu &amp; Order</a>
+      <a href="#specials" class="hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-colors">Specials</a>
+      <a href="#reserve" class="hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-colors">Reserve</a>
+      <a href="#gallery" class="hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-colors">Gallery</a>
+      <a href="#loyalty" class="hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-colors">Loyalty</a>
+      <a href="#contact" class="hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-colors">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2 md:gap-3">
+      <button id="theme-toggle" aria-label="Toggle dark mode" class="w-10 h-10 grid place-items-center rounded-full border border-terracotta-200 dark:border-stone-700 hover:bg-terracotta-50 dark:hover:bg-stone-800 transition-colors">
+        <svg id="icon-sun" class="w-5 h-5 text-terracotta-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-6.364-.386 1.591-1.591M3 12h2.25m.386-6.364L7.227 7.227M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+        <svg id="icon-moon" class="w-5 h-5 text-terracotta-200 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9-5.998Z"/></svg>
+      </button>
+
+      <button id="cart-toggle" aria-label="Open cart" class="relative w-10 h-10 grid place-items-center rounded-full border border-terracotta-200 dark:border-stone-700 hover:bg-terracotta-50 dark:hover:bg-stone-800 transition-colors">
+        <svg class="w-5 h-5 text-terracotta-600 dark:text-terracotta-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.913-4.803 2.328-7.436a1.125 1.125 0 0 0-1.11-1.314H6.107M7.5 14.25 5.106 5.272M6 18.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm10.5 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+        <span id="cart-count" class="hidden absolute -top-1.5 -right-1.5 bg-terracotta-600 text-white text-[11px] font-bold w-5 h-5 rounded-full grid place-items-center">0</span>
+      </button>
+
+      <a href="#reserve" class="hidden md:inline-flex items-center rounded-full bg-olive-600 hover:bg-olive-700 text-cream-50 px-5 py-2.5 text-sm font-semibold shadow-soft transition-colors">Reserve a Table</a>
+
+      <button id="mobile-nav-toggle" aria-label="Open menu" class="lg:hidden w-10 h-10 grid place-items-center rounded-full border border-terracotta-200 dark:border-stone-700">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div id="mobile-nav" class="fixed inset-0 z-50 hidden">
+  <div id="mobile-nav-backdrop" class="absolute inset-0 bg-stone-950/60"></div>
+  <div class="absolute right-0 top-0 h-full w-72 bg-cream-50 dark:bg-stone-900 shadow-lift p-6 flex flex-col gap-1">
+    <div class="flex items-center justify-between mb-6">
+      <span class="font-display text-xl font-bold text-terracotta-600 dark:text-terracotta-300">Cent Anni</span>
+      <button id="mobile-nav-close" class="w-9 h-9 grid place-items-center rounded-full hover:bg-terracotta-100 dark:hover:bg-stone-800">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <a href="#menu" class="mobile-link py-3 border-b border-terracotta-100 dark:border-stone-800 font-medium">Menu &amp; Order</a>
+    <a href="#specials" class="mobile-link py-3 border-b border-terracotta-100 dark:border-stone-800 font-medium">Specials</a>
+    <a href="#reserve" class="mobile-link py-3 border-b border-terracotta-100 dark:border-stone-800 font-medium">Reserve</a>
+    <a href="#gallery" class="mobile-link py-3 border-b border-terracotta-100 dark:border-stone-800 font-medium">Gallery</a>
+    <a href="#loyalty" class="mobile-link py-3 border-b border-terracotta-100 dark:border-stone-800 font-medium">Loyalty</a>
+    <a href="#contact" class="mobile-link py-3 font-medium">Contact</a>
+    <a href="#reserve" class="mobile-link mt-6 text-center rounded-full bg-olive-600 text-cream-50 px-5 py-3 text-sm font-semibold">Reserve a Table</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative isolate overflow-hidden min-h-[92vh] flex items-center">
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=70"
+         alt="Wood-fired pizza and fresh pasta spread on a rustic table"
+         class="w-full h-full object-cover animate-kenburns" />
+    <div class="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/60 to-terracotta-900/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-24 w-full">
+    <div class="max-w-2xl">
+      <p class="reveal is-visible uppercase tracking-[0.35em] text-terracotta-300 text-xs md:text-sm font-semibold mb-5">Oakleigh East · Melbourne</p>
+      <h1 class="reveal is-visible font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-cream-50 leading-[1.08]">
+        Slow food, <span class="text-gradient italic">fast</span> table &mdash; real Italian at heart.
+      </h1>
+      <p class="reveal is-visible mt-6 text-cream-100/90 text-base md:text-lg max-w-xl">
+        Wood-fired pizza, hand-rolled pasta and Nonna's recipes, served in the heart of Oakleigh East. Order delivery in minutes, or book a table for the full Cent Anni experience.
+      </p>
+      <div class="reveal is-visible mt-9 flex flex-wrap gap-4">
+        <a href="#menu" class="inline-flex items-center gap-2 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white px-7 py-3.5 font-semibold shadow-lift transition-transform hover:-translate-y-0.5">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm11.25 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.913-4.803 2.328-7.436a1.125 1.125 0 0 0-1.11-1.314H6.107M7.5 14.25 5.106 5.272"/></svg>
+          Order Delivery
+        </a>
+        <a href="#reserve" class="inline-flex items-center gap-2 rounded-full bg-cream-50/10 hover:bg-cream-50/20 backdrop-blur border border-cream-50/40 text-cream-50 px-7 py-3.5 font-semibold transition-transform hover:-translate-y-0.5">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+          Reserve a Table
+        </a>
+      </div>
+
+      <div class="reveal is-visible mt-12 flex flex-wrap gap-x-8 gap-y-3 text-cream-100/90 text-sm">
+        <div class="flex items-center gap-2"><span class="text-terracotta-300">★★★★★</span> 4.8 from 1,200+ diners</div>
+        <div class="flex items-center gap-2">🔥 Wood-fired oven, imported from Naples</div>
+        <div class="flex items-center gap-2">🚴 Delivery in 30&ndash;45 min</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#specials" class="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-cream-100/80 animate-floatY">
+    <span class="text-xs uppercase tracking-widest">Scroll</span>
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25 12 15.75l-7.5-7.5"/></svg>
+  </a>
+</section>
+
+<!-- ============ SPECIALS ============ -->
+<section id="specials" class="py-20 md:py-28 bg-white dark:bg-stone-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="uppercase tracking-[0.3em] text-terracotta-600 dark:text-terracotta-300 text-xs font-semibold mb-3">This Week</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Today's Specials</h2>
+      <p class="mt-4 text-stone-600 dark:text-cream-100/70">Seasonal dishes straight from our wood-fired oven and pasta bar, made fresh daily.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="reveal group relative rounded-3xl overflow-hidden shadow-soft">
+        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=70" alt="Chef sliding a pizza into a wood-fired oven" class="h-72 w-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/10 to-transparent"></div>
+        <span class="absolute top-4 left-4 bg-terracotta-600 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">Chef's Pick</span>
+        <div class="absolute bottom-0 p-6 text-cream-50">
+          <h3 class="font-display text-xl font-bold">Tartufo Nera Pizza</h3>
+          <p class="text-sm text-cream-100/85 mt-1">Black truffle cream, wild mushroom, fontina &amp; rocket.</p>
+          <p class="mt-2 font-semibold text-terracotta-300">$29.00</p>
+        </div>
+      </div>
+      <div class="reveal group relative rounded-3xl overflow-hidden shadow-soft" style="transition-delay:.08s">
+        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=70" alt="Seafood linguine with clams" class="h-72 w-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/10 to-transparent"></div>
+        <span class="absolute top-4 left-4 bg-olive-600 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">Limited Time</span>
+        <div class="absolute bottom-0 p-6 text-cream-50">
+          <h3 class="font-display text-xl font-bold">Linguine ai Frutti di Mare</h3>
+          <p class="text-sm text-cream-100/85 mt-1">Clams, prawns &amp; calamari in a white wine sugo.</p>
+          <p class="mt-2 font-semibold text-terracotta-300">$32.00</p>
+        </div>
+      </div>
+      <div class="reveal group relative rounded-3xl overflow-hidden shadow-soft" style="transition-delay:.16s">
+        <img src="https://images.unsplash.com/photo-1595295333158-4742f28fbd85?auto=format&fit=crop&w=800&q=70" alt="Tiramisu dessert with cocoa dusting" class="h-72 w-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/10 to-transparent"></div>
+        <span class="absolute top-4 left-4 bg-stone-800 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">Dolce del Giorno</span>
+        <div class="absolute bottom-0 p-6 text-cream-50">
+          <h3 class="font-display text-xl font-bold">Tiramisù della Nonna</h3>
+          <p class="text-sm text-cream-100/85 mt-1">Espresso-soaked savoiardi &amp; mascarpone cream.</p>
+          <p class="mt-2 font-semibold text-terracotta-300">$14.00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU & ORDER ============ -->
+<section id="menu" class="py-20 md:py-28 bg-cream-100/70 dark:bg-stone-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
+      <p class="uppercase tracking-[0.3em] text-terracotta-600 dark:text-terracotta-300 text-xs font-semibold mb-3">Order Online</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Our Menu</h2>
+      <p class="mt-4 text-stone-600 dark:text-cream-100/70">Customise any dish, add it to your cart, and check out in a couple of taps. Pickup &amp; delivery available.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div id="menu-tabs" class="reveal flex flex-wrap justify-center gap-2 mb-12">
+      <!-- injected by JS -->
+    </div>
+
+    <!-- Grid -->
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVATION ============ -->
+<section id="reserve" class="relative py-20 md:py-28 bg-olive-800 text-cream-50 overflow-hidden">
+  <div class="absolute inset-0 opacity-15 -z-0">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=60" alt="" class="w-full h-full object-cover">
+  </div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <p class="uppercase tracking-[0.3em] text-olive-200 text-xs font-semibold mb-3">Reserve</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Book Your Table</h2>
+      <p class="mt-4 text-cream-100/85 max-w-md">Join us for a long lunch or an easy weeknight dinner. Large groups and private events welcome &mdash; just tell us your date and we'll take care of the rest.</p>
+      <ul class="mt-8 space-y-4 text-sm">
+        <li class="flex items-start gap-3"><span class="mt-0.5 text-terracotta-300">✓</span> Instant confirmation, no phone tag</li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 text-terracotta-300">✓</span> Free cancellation up to 2 hours before</li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 text-terracotta-300">✓</span> Earn loyalty points on every dine-in visit</li>
+      </ul>
+    </div>
+
+    <div class="reveal bg-cream-50 text-stone-800 rounded-3xl shadow-lift p-6 sm:p-8">
+      <form id="reservation-form" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1.5" for="res-name">Full name</label>
+            <input required id="res-name" type="text" placeholder="Maria Rossi" class="w-full rounded-xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 px-4 py-2.5 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1.5" for="res-phone">Phone</label>
+            <input required id="res-phone" type="tel" placeholder="0400 000 000" class="w-full rounded-xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 px-4 py-2.5 outline-none transition" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1.5" for="res-email">Email</label>
+          <input required id="res-email" type="email" placeholder="maria@example.com" class="w-full rounded-xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 px-4 py-2.5 outline-none transition" />
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1.5" for="res-date">Date</label>
+            <input required id="res-date" type="date" class="w-full rounded-xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 px-4 py-2.5 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1.5" for="res-time">Time</label>
+            <select required id="res-time" class="w-full rounded-xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 px-4 py-2.5 outline-none transition bg-white">
+              <option value="">Select</option>
+              <optgroup label="Lunch">
+                <option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option>
+              </optgroup>
+              <optgroup label="Dinner">
+                <option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1.5" for="res-guests">Guests</label>
+            <select id="res-guests" class="w-full rounded-xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 px-4 py-2.5 outline-none transition bg-white">
+              <option>1</option><option>2</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1.5" for="res-notes">Special requests <span class="font-normal text-stone-400">(optional)</span></label>
+          <textarea id="res-notes" rows="2" placeholder="Birthday, allergies, high chair, etc." class="w-full rounded-xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 px-4 py-2.5 outline-none transition resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold py-3.5 shadow-soft transition-colors">Confirm Reservation</button>
+      </form>
+
+      <div id="reservation-success" class="hidden text-center py-6">
+        <div class="mx-auto w-14 h-14 rounded-full bg-olive-100 grid place-items-center mb-4">
+          <svg class="w-7 h-7 text-olive-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-bold">Table reserved, grazie!</h3>
+        <p id="reservation-summary" class="mt-2 text-sm text-stone-600"></p>
+        <button id="reservation-reset" class="mt-6 text-sm font-semibold text-terracotta-600 hover:underline">Book another table</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="py-20 md:py-28 bg-white dark:bg-stone-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="uppercase tracking-[0.3em] text-terracotta-600 dark:text-terracotta-300 text-xs font-semibold mb-3">A Taste, In Pictures</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Gallery</h2>
+    </div>
+    <div id="gallery-grid" class="reveal columns-2 md:columns-3 gap-4 [column-fill:_balance]"></div>
+  </div>
+</section>
+
+<!-- ============ LOYALTY ============ -->
+<section id="loyalty" class="py-20 md:py-28 bg-terracotta-50 dark:bg-stone-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="uppercase tracking-[0.3em] text-terracotta-600 dark:text-terracotta-300 text-xs font-semibold mb-3">La Famiglia Rewards</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Earn Every Time You Eat With Us</h2>
+      <p class="mt-4 text-stone-600 dark:text-cream-100/70">1 point per $1 spent, online or in-house. Points unlock free dishes, priority bookings and birthday treats.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 mb-14">
+      <div class="reveal bg-white dark:bg-stone-900 rounded-3xl p-8 shadow-soft border-t-4 border-stone-300">
+        <p class="text-xs font-bold tracking-widest uppercase text-stone-400">Bronzo</p>
+        <p class="font-display text-2xl font-bold mt-1">0&ndash;299 pts</p>
+        <ul class="mt-5 space-y-2 text-sm text-stone-600 dark:text-cream-100/70">
+          <li>• Welcome dessert on sign-up</li>
+          <li>• Birthday month special</li>
+        </ul>
+      </div>
+      <div class="reveal bg-white dark:bg-stone-900 rounded-3xl p-8 shadow-lift border-t-4 border-terracotta-500 scale-[1.03]">
+        <p class="text-xs font-bold tracking-widest uppercase text-terracotta-500">Argento</p>
+        <p class="font-display text-2xl font-bold mt-1">300&ndash;799 pts</p>
+        <ul class="mt-5 space-y-2 text-sm text-stone-600 dark:text-cream-100/70">
+          <li>• Free garlic bread every visit</li>
+          <li>• Priority weekend bookings</li>
+          <li>• Early access to new menus</li>
+        </ul>
+      </div>
+      <div class="reveal bg-white dark:bg-stone-900 rounded-3xl p-8 shadow-soft border-t-4 border-olive-500">
+        <p class="text-xs font-bold tracking-widest uppercase text-olive-600">Oro</p>
+        <p class="font-display text-2xl font-bold mt-1">800+ pts</p>
+        <ul class="mt-5 space-y-2 text-sm text-stone-600 dark:text-cream-100/70">
+          <li>• Free entrée monthly</li>
+          <li>• Complimentary corkage</li>
+          <li>• Invitations to chef's table nights</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal max-w-xl mx-auto text-center">
+      <form id="loyalty-form" class="flex flex-col sm:flex-row gap-3">
+        <input required type="email" id="loyalty-email" placeholder="Enter your email to join &mdash; it's free" class="flex-1 rounded-full border border-terracotta-200 dark:border-stone-700 dark:bg-stone-900 px-5 py-3 outline-none focus:ring-2 focus:ring-terracotta-300" />
+        <button class="rounded-full bg-olive-600 hover:bg-olive-700 text-white font-semibold px-7 py-3 transition-colors">Join Free</button>
+      </form>
+      <p id="loyalty-success" class="hidden mt-4 text-sm font-semibold text-olive-600">Benvenuto! Check your inbox to activate your rewards.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-20 md:py-24 bg-white dark:bg-stone-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+    <h2 class="reveal font-display text-3xl md:text-4xl font-bold mb-14">What Oakleigh Says</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <blockquote class="reveal bg-cream-100/70 dark:bg-stone-950 rounded-2xl p-6 text-sm">
+        <p class="text-terracotta-500 mb-3">★★★★★</p>
+        <p class="text-stone-600 dark:text-cream-100/80">"Best margherita outside of Naples. The online ordering was seamless and delivery was hot &amp; fast."</p>
+        <footer class="mt-4 font-semibold">— Josephine T.</footer>
+      </blockquote>
+      <blockquote class="reveal bg-cream-100/70 dark:bg-stone-950 rounded-2xl p-6 text-sm">
+        <p class="text-terracotta-500 mb-3">★★★★★</p>
+        <p class="text-stone-600 dark:text-cream-100/80">"Booked a table for 8 in thirty seconds flat. Osso buco is worth the drive from the city alone."</p>
+        <footer class="mt-4 font-semibold">— Daniel K.</footer>
+      </blockquote>
+      <blockquote class="reveal bg-cream-100/70 dark:bg-stone-950 rounded-2xl p-6 text-sm">
+        <p class="text-terracotta-500 mb-3">★★★★★</p>
+        <p class="text-stone-600 dark:text-cream-100/80">"The loyalty program actually pays off &mdash; free dessert on our third order. We're regulars now."</p>
+        <footer class="mt-4 font-semibold">— Priya S.</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="bg-stone-950 text-cream-100/90 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <span class="font-display text-2xl font-bold text-terracotta-300">Cent Anni</span>
+      <p class="mt-4 text-sm text-cream-100/60 max-w-xs">Modern Italian cooking with an old-world heart, in the middle of Oakleigh East. Buon appetito.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="#" aria-label="Instagram" class="w-9 h-9 grid place-items-center rounded-full border border-cream-100/20 hover:border-terracotta-400 hover:text-terracotta-300 transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.35 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 12 8a4 4 0 0 1 0 8Zm6.4-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg></a>
+        <a href="#" aria-label="Facebook" class="w-9 h-9 grid place-items-center rounded-full border border-cream-100/20 hover:border-terracotta-400 hover:text-terracotta-300 transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.58v1.9h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="font-semibold text-cream-50 mb-4">Visit Us</h4>
+      <p class="text-sm text-cream-100/60 leading-relaxed">1/2 Poath Road<br>Oakleigh East, VIC 3166</p>
+      <p class="text-sm text-cream-100/60 mt-3">(03) 9569 0000<br>hello@centanni.com.au</p>
+    </div>
+
+    <div>
+      <h4 class="font-semibold text-cream-50 mb-4">Hours</h4>
+      <ul class="text-sm text-cream-100/60 space-y-1.5">
+        <li class="flex justify-between gap-6"><span>Mon</span><span>Closed</span></li>
+        <li class="flex justify-between gap-6"><span>Tue&ndash;Fri</span><span>12&ndash;3pm, 5:30&ndash;9:30pm</span></li>
+        <li class="flex justify-between gap-6"><span>Sat&ndash;Sun</span><span>12&ndash;10pm</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-semibold text-cream-50 mb-4">Stay in the Loop</h4>
+      <p class="text-sm text-cream-100/60 mb-3">Specials, events &amp; new menu drops.</p>
+      <form id="newsletter-form" class="flex gap-2">
+        <input required type="email" placeholder="you@email.com" class="min-w-0 flex-1 rounded-full bg-white/5 border border-cream-100/20 px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-terracotta-400" />
+        <button class="shrink-0 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold px-4 transition-colors">Sign up</button>
+      </form>
+      <p id="newsletter-success" class="hidden mt-2 text-xs text-olive-400">Grazie! You're on the list.</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-cream-100/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-cream-100/40">
+    <p>&copy; <span id="year"></span> Cent Anni Ristorante &amp; Pizzeria. All rights reserved.</p>
+    <p>Design concept for demonstration purposes.</p>
+  </div>
+</footer>
+
+<!-- ============ CART SIDEBAR ============ -->
+<div id="cart-backdrop" class="fixed inset-0 bg-stone-950/60 z-50 opacity-0 pointer-events-none backdrop-enter"></div>
+<aside id="cart-panel" class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-cream-50 dark:bg-stone-900 z-50 translate-x-full panel-enter shadow-lift flex flex-col">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-terracotta-100 dark:border-stone-800">
+    <h3 class="font-display text-xl font-bold">Your Order</h3>
+    <button id="cart-close" class="w-9 h-9 grid place-items-center rounded-full hover:bg-terracotta-100 dark:hover:bg-stone-800">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div id="cart-body" class="flex-1 overflow-y-auto thin-scroll px-6 py-4 space-y-4"></div>
+
+  <div id="cart-footer" class="border-t border-terracotta-100 dark:border-stone-800 px-6 py-5 space-y-2">
+    <div class="flex justify-between text-sm text-stone-600 dark:text-cream-100/70">
+      <span>Subtotal</span><span id="cart-subtotal">$0.00</span>
+    </div>
+    <div class="flex justify-between text-sm text-stone-600 dark:text-cream-100/70">
+      <span>Delivery fee</span><span id="cart-delivery">$5.90</span>
+    </div>
+    <p id="cart-free-delivery-note" class="hidden text-xs text-olive-600 font-medium">Free delivery unlocked — spend $60+ 🎉</p>
+    <div class="flex justify-between font-bold text-base pt-2 border-t border-dashed border-terracotta-200 dark:border-stone-700">
+      <span>Total</span><span id="cart-total">$0.00</span>
+    </div>
+    <p class="text-[11px] text-stone-400">GST included. Prices in AUD.</p>
+    <button id="cart-checkout" disabled class="w-full mt-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3.5 transition-colors">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- ============ CUSTOMISATION MODAL ============ -->
+<div id="item-backdrop" class="fixed inset-0 bg-stone-950/60 z-50 opacity-0 pointer-events-none backdrop-enter"></div>
+<div id="item-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="item-modal-panel" class="panel-enter translate-y-full sm:translate-y-4 opacity-0 sm:scale-95 bg-cream-50 dark:bg-stone-900 w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[90vh] overflow-y-auto thin-scroll shadow-lift">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-stone-900 text-cream-50 px-5 py-3 rounded-full text-sm font-medium shadow-lift"></div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" class="fixed inset-0 z-[70] hidden bg-stone-950/95 items-center justify-center p-6">
+  <button id="lightbox-close" class="absolute top-5 right-5 text-cream-50 w-10 h-10 grid place-items-center rounded-full hover:bg-white/10">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+  </button>
+  <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-full rounded-2xl object-contain">
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------------------------------------------------
+   * THEME (dark mode) — persisted, respects system preference
+   * --------------------------------------------------------- */
+  const root = document.documentElement;
+  const sunIcon = document.getElementById('icon-sun');
+  const moonIcon = document.getElementById('icon-moon');
+
+  function applyTheme(theme) {
+    root.classList.toggle('dark', theme === 'dark');
+    sunIcon.classList.toggle('hidden', theme === 'dark');
+    moonIcon.classList.toggle('hidden', theme !== 'dark');
+  }
+  const savedTheme = localStorage.getItem('cent-anni-theme');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme || (systemDark ? 'dark' : 'light'));
+
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('cent-anni-theme', next);
+  });
+
+  /* ---------------------------------------------------------
+   * PROMO BAR
+   * --------------------------------------------------------- */
+  document.getElementById('promo-close').addEventListener('click', (e) => {
+    e.target.closest('#promo-bar').remove();
+  });
+
+  /* ---------------------------------------------------------
+   * MOBILE NAV
+   * --------------------------------------------------------- */
+  const mobileNav = document.getElementById('mobile-nav');
+  function openMobileNav() { mobileNav.classList.remove('hidden'); }
+  function closeMobileNav() { mobileNav.classList.add('hidden'); }
+  document.getElementById('mobile-nav-toggle').addEventListener('click', openMobileNav);
+  document.getElementById('mobile-nav-close').addEventListener('click', closeMobileNav);
+  document.getElementById('mobile-nav-backdrop').addEventListener('click', closeMobileNav);
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', closeMobileNav));
+
+  /* ---------------------------------------------------------
+   * HEADER SHADOW ON SCROLL
+   * --------------------------------------------------------- */
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('shadow-md', window.scrollY > 12);
+  }, { passive: true });
+
+  /* ---------------------------------------------------------
+   * SCROLL REVEAL
+   * --------------------------------------------------------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ---------------------------------------------------------
+   * TOAST HELPER
+   * --------------------------------------------------------- */
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+  }
+
+  /* ---------------------------------------------------------
+   * MENU DATA
+   * --------------------------------------------------------- */
+  const CATEGORIES = ['All', 'Antipasti', 'Pizza', 'Pasta', 'Secondi', 'Dolci', 'Bevande'];
+
+  const SIZE_OPTIONS_PIZZA = [
+    { label: 'Small (10")', add: 0 },
+    { label: 'Medium (12")', add: 4 },
+    { label: 'Large (14")', add: 8 },
+  ];
+
+  const MENU = [
+    { id: 1, cat: 'Pizza', name: 'Margherita D.O.P.', desc: 'San Marzano tomato, fior di latte, basil, EVOO.', price: 22, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=70', sizes: SIZE_OPTIONS_PIZZA, extras: [{ name: 'Extra Bocconcini', price: 3 }, { name: 'Nduja', price: 4 }, { name: 'Wild Mushroom', price: 3.5 }] },
+    { id: 2, cat: 'Pizza', name: 'Diavola', desc: 'Spicy salami, chilli honey, mozzarella, oregano.', price: 24, img: 'https://images.unsplash.com/photo-1601924582970-9238bcb495d9?auto=format&fit=crop&w=700&q=70', sizes: SIZE_OPTIONS_PIZZA, extras: [{ name: 'Extra Salami', price: 4 }, { name: 'Jalapeño', price: 2 }, { name: 'Extra Cheese', price: 3 }] },
+    { id: 3, cat: 'Pasta', name: 'Tagliatelle al Ragù', desc: '12-hour beef &amp; pork ragù, parmigiano reggiano.', price: 26, img: 'https://images.unsplash.com/photo-1622973536968-3ead9e780960?auto=format&fit=crop&w=700&q=70', extras: [{ name: 'Extra Parmigiano', price: 2 }, { name: 'Truffle Oil', price: 5 }] },
+    { id: 4, cat: 'Pasta', name: 'Spaghetti alle Vongole', desc: 'Clams, white wine, garlic, chilli, parsley.', price: 28, img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=700&q=70', extras: [{ name: 'Extra Clams', price: 6 }, { name: 'Bottarga', price: 4 }] },
+    { id: 5, cat: 'Antipasti', name: 'Burrata &amp; Prosciutto', desc: 'Creamy burrata, 18-month prosciutto, fig, EVOO.', price: 24, img: 'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=700&q=70', extras: [{ name: 'Extra Burrata', price: 6 }] },
+    { id: 6, cat: 'Antipasti', name: 'Bruschetta Trio', desc: 'Tomato basil, mushroom truffle, olive tapenade.', price: 18, img: 'https://images.unsplash.com/photo-1572441713132-51c75654db73?auto=format&fit=crop&w=700&q=70', extras: [{ name: 'Extra Slice', price: 3 }] },
+    { id: 7, cat: 'Secondi', name: 'Osso Buco alla Milanese', desc: 'Braised veal shank, saffron risotto, gremolata.', price: 38, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=70', extras: [{ name: 'Extra Risotto', price: 5 }] },
+    { id: 8, cat: 'Secondi', name: 'Branzino al Forno', desc: 'Roasted sea bass, salsa verde, charred lemon.', price: 36, img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=70', extras: [{ name: 'Grilled Vegetables', price: 6 }] },
+    { id: 9, cat: 'Dolci', name: 'Tiramisù della Nonna', desc: 'Espresso-soaked savoiardi, mascarpone.', price: 14, img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=70', extras: [{ name: 'Extra Espresso Shot', price: 2 }] },
+    { id: 10, cat: 'Dolci', name: 'Cannoli Siciliani', desc: 'Ricotta, candied orange, pistachio.', price: 13, img: 'https://images.unsplash.com/photo-1478144849453-822de0b088a7?auto=format&fit=crop&w=700&q=70', extras: [] },
+    { id: 11, cat: 'Bevande', name: 'Aperol Spritz', desc: 'Aperol, prosecco, soda, orange.', price: 16, img: 'https://images.unsplash.com/photo-1560508180-03f285f67ded?auto=format&fit=crop&w=700&q=70', extras: [] },
+    { id: 12, cat: 'Bevande', name: 'Chianti Classico', desc: 'Glass of Tuscan Sangiovese.', price: 14, img: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=70', extras: [] },
+  ];
+
+  const money = (n) => '$' + n.toFixed(2);
+
+  /* ---------------------------------------------------------
+   * MENU TABS + GRID RENDER
+   * --------------------------------------------------------- */
+  const tabsEl = document.getElementById('menu-tabs');
+  const gridEl = document.getElementById('menu-grid');
+  let activeCategory = 'All';
+
+  function renderTabs() {
+    tabsEl.innerHTML = CATEGORIES.map(cat => `
+      <button data-cat="${cat}" class="menu-tab px-5 py-2 rounded-full text-sm font-semibold border transition-colors ${
+        cat === activeCategory
+          ? 'bg-terracotta-600 border-terracotta-600 text-white'
+          : 'border-terracotta-200 dark:border-stone-700 text-stone-600 dark:text-cream-100/70 hover:border-terracotta-400'
+      }">${cat}</button>
+    `).join('');
+    tabsEl.querySelectorAll('.menu-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        renderTabs();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid() {
+    const items = activeCategory === 'All' ? MENU : MENU.filter(m => m.cat === activeCategory);
+    gridEl.innerHTML = items.map(item => `
+      <article class="group bg-white dark:bg-stone-900 rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-shadow flex flex-col">
+        <div class="relative h-52 overflow-hidden">
+          <img src="${item.img}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-white/90 dark:bg-stone-900/90 text-[11px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full text-terracotta-600">${item.cat}</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display text-lg font-bold leading-snug">${item.name}</h3>
+            <span class="shrink-0 font-semibold text-terracotta-600 dark:text-terracotta-300">${money(item.price)}</span>
+          </div>
+          <p class="mt-2 text-sm text-stone-500 dark:text-cream-100/60 flex-1">${item.desc}</p>
+          <button data-id="${item.id}" class="add-to-cart-btn mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-olive-600 hover:bg-olive-700 text-white text-sm font-semibold py-2.5 transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Customise &amp; Add
+          </button>
+        </div>
+      </article>
+    `).join('');
+
+    gridEl.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', () => openItemModal(Number(btn.dataset.id)));
+      revealObserver.observe(btn.closest('article'));
+    });
+  }
+
+  renderTabs();
+  renderGrid();
+
+  /* ---------------------------------------------------------
+   * CUSTOMISATION MODAL
+   * --------------------------------------------------------- */
+  const itemBackdrop = document.getElementById('item-backdrop');
+  const itemModal = document.getElementById('item-modal');
+  const itemModalPanel = document.getElementById('item-modal-panel');
+
+  function openItemModal(id) {
+    const item = MENU.find(m => m.id === id);
+    if (!item) return;
+
+    itemModalPanel.innerHTML = `
+      <div class="relative h-56 sm:h-64">
+        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover sm:rounded-t-3xl">
+        <button id="item-modal-close" class="absolute top-4 right-4 w-9 h-9 grid place-items-center rounded-full bg-white/90 hover:bg-white">
+          <svg class="w-5 h-5 text-stone-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-6">
+        <div>
+          <h3 class="font-display text-2xl font-bold">${item.name}</h3>
+          <p class="text-sm text-stone-500 dark:text-cream-100/60 mt-1">${item.desc}</p>
+        </div>
+
+        ${item.sizes ? `
+        <div>
+          <p class="font-semibold text-sm mb-3">Choose a size</p>
+          <div class="space-y-2">
+            ${item.sizes.map((s, i) => `
+              <label class="flex items-center justify-between rounded-xl border border-stone-200 dark:border-stone-700 px-4 py-3 cursor-pointer has-[:checked]:border-terracotta-500 has-[:checked]:bg-terracotta-50 dark:has-[:checked]:bg-stone-800 transition-colors">
+                <span class="flex items-center gap-3 text-sm font-medium">
+                  <input type="radio" name="size" value="${i}" ${i === 0 ? 'checked' : ''} class="size-opt">
+                  ${s.label}
+                </span>
+                <span class="text-sm text-stone-500">${s.add > 0 ? '+' + money(s.add) : 'Included'}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>` : ''}
+
+        ${item.extras && item.extras.length ? `
+        <div>
+          <p class="font-semibold text-sm mb-3">Add extras</p>
+          <div class="space-y-2">
+            ${item.extras.map((ex, i) => `
+              <label class="flex items-center justify-between rounded-xl border border-stone-200 dark:border-stone-700 px-4 py-3 cursor-pointer has-[:checked]:border-terracotta-500 has-[:checked]:bg-terracotta-50 dark:has-[:checked]:bg-stone-800 transition-colors">
+                <span class="flex items-center gap-3 text-sm font-medium">
+                  <input type="checkbox" value="${i}" class="extra-opt">
+                  ${ex.name}
+                </span>
+                <span class="text-sm text-stone-500">+${money(ex.price)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>` : ''}
+
+        <div>
+          <label class="font-semibold text-sm mb-2 block" for="item-notes">Special instructions</label>
+          <textarea id="item-notes" rows="2" placeholder="e.g. no onions, extra spicy..." class="w-full rounded-xl border border-stone-200 dark:border-stone-700 dark:bg-stone-800 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-terracotta-200 resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <p class="font-semibold text-sm">Quantity</p>
+          <div class="flex items-center gap-3">
+            <button id="qty-minus" class="w-9 h-9 rounded-full border border-stone-300 dark:border-stone-600 grid place-items-center hover:bg-stone-100 dark:hover:bg-stone-800">−</button>
+            <span id="qty-value" class="w-6 text-center font-semibold">1</span>
+            <button id="qty-plus" class="w-9 h-9 rounded-full border border-stone-300 dark:border-stone-600 grid place-items-center hover:bg-stone-100 dark:hover:bg-stone-800">+</button>
+          </div>
+        </div>
+
+        <button id="item-add-btn" class="w-full rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold py-3.5 flex items-center justify-center gap-2 transition-colors">
+          Add to Cart &mdash; <span id="item-live-total">${money(item.price)}</span>
+        </button>
+      </div>
+    `;
+
+    let qty = 1;
+    function computeUnit() {
+      let unit = item.price;
+      const sizeInput = itemModalPanel.querySelector('input[name="size"]:checked');
+      if (sizeInput && item.sizes) unit += item.sizes[Number(sizeInput.value)].add;
+      itemModalPanel.querySelectorAll('.extra-opt:checked').forEach(cb => {
+        unit += item.extras[Number(cb.value)].price;
+      });
+      return unit;
+    }
+    function updateLiveTotal() {
+      const total = computeUnit() * qty;
+      itemModalPanel.querySelector('#item-live-total').textContent = money(total);
+    }
+
+    itemModalPanel.querySelectorAll('input[name="size"], .extra-opt').forEach(input => {
+      input.addEventListener('change', updateLiveTotal);
+    });
+    itemModalPanel.querySelector('#qty-minus').addEventListener('click', () => {
+      qty = Math.max(1, qty - 1);
+      itemModalPanel.querySelector('#qty-value').textContent = qty;
+      updateLiveTotal();
+    });
+    itemModalPanel.querySelector('#qty-plus').addEventListener('click', () => {
+      qty += 1;
+      itemModalPanel.querySelector('#qty-value').textContent = qty;
+      updateLiveTotal();
+    });
+
+    itemModalPanel.querySelector('#item-add-btn').addEventListener('click', () => {
+      const sizeInput = itemModalPanel.querySelector('input[name="size"]:checked');
+      const sizeLabel = sizeInput && item.sizes ? item.sizes[Number(sizeInput.value)].label : null;
+      const chosenExtras = [...itemModalPanel.querySelectorAll('.extra-opt:checked')].map(cb => item.extras[Number(cb.value)]);
+      const notes = itemModalPanel.querySelector('#item-notes').value.trim();
+      addToCart({
+        lineId: Date.now() + Math.random(),
+        name: item.name,
+        img: item.img,
+        size: sizeLabel,
+        extras: chosenExtras,
+        notes,
+        qty,
+        unitPrice: computeUnit(),
+      });
+      closeItemModal();
+      openCart();
+      showToast(`${item.name} added to cart`);
+    });
+
+    itemModalPanel.querySelector('#item-modal-close').addEventListener('click', closeItemModal);
+
+    itemModal.classList.remove('hidden');
+    itemModal.classList.add('flex');
+    itemBackdrop.classList.remove('pointer-events-none');
+    requestAnimationFrame(() => {
+      itemBackdrop.classList.remove('opacity-0');
+      itemModalPanel.classList.remove('translate-y-full', 'sm:translate-y-4', 'opacity-0', 'sm:scale-95');
+    });
+  }
+
+  function closeItemModal() {
+    itemBackdrop.classList.add('opacity-0');
+    itemBackdrop.classList.add('pointer-events-none');
+    itemModalPanel.classList.add('translate-y-full', 'opacity-0');
+    setTimeout(() => {
+      itemModal.classList.add('hidden');
+      itemModal.classList.remove('flex');
+    }, 350);
+  }
+  itemBackdrop.addEventListener('click', closeItemModal);
+
+  /* ---------------------------------------------------------
+   * CART
+   * --------------------------------------------------------- */
+  let cart = [];
+  const cartBackdrop = document.getElementById('cart-backdrop');
+  const cartPanel = document.getElementById('cart-panel');
+  const cartBody = document.getElementById('cart-body');
+  const cartFooter = document.getElementById('cart-footer');
+  const cartCountEl = document.getElementById('cart-count');
+
+  function openCart() {
+    cartBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+    cartPanel.classList.remove('translate-x-full');
+  }
+  function closeCart() {
+    cartBackdrop.classList.add('opacity-0', 'pointer-events-none');
+    cartPanel.classList.add('translate-x-full');
+  }
+  document.getElementById('cart-toggle').addEventListener('click', openCart);
+  document.getElementById('cart-close').addEventListener('click', closeCart);
+  cartBackdrop.addEventListener('click', closeCart);
+
+  function addToCart(line) {
+    cart.push(line);
+    renderCart();
+  }
+  function removeFromCart(lineId) {
+    cart = cart.filter(l => l.lineId !== lineId);
+    renderCart();
+  }
+  function changeQty(lineId, delta) {
+    const line = cart.find(l => l.lineId === lineId);
+    if (!line) return;
+    line.qty = Math.max(1, line.qty + delta);
+    renderCart();
+  }
+
+  function renderCart() {
+    const totalItems = cart.reduce((sum, l) => sum + l.qty, 0);
+    cartCountEl.textContent = totalItems;
+    cartCountEl.classList.toggle('hidden', totalItems === 0);
+
+    if (cart.length === 0) {
+      cartBody.innerHTML = `
+        <div class="h-full flex flex-col items-center justify-center text-center text-stone-400 py-16">
+          <svg class="w-14 h-14 mb-4 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.913-4.803 2.328-7.436a1.125 1.125 0 0 0-1.11-1.314H6.107M7.5 14.25 5.106 5.272"/></svg>
+          <p class="font-medium">Your cart is empty</p>
+          <p class="text-sm mt-1">Add a dish from our menu to get started.</p>
+        </div>`;
+    } else {
+      cartBody.innerHTML = cart.map(line => `
+        <div class="flex gap-3 pb-4 border-b border-terracotta-100 dark:border-stone-800">
+          <img src="${line.img}" alt="${line.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between gap-2">
+              <p class="font-semibold text-sm truncate">${line.name}</p>
+              <button data-remove="${line.lineId}" class="cart-remove text-stone-400 hover:text-terracotta-600 shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            ${line.size ? `<p class="text-xs text-stone-500">${line.size}</p>` : ''}
+            ${line.extras.length ? `<p class="text-xs text-stone-500">${line.extras.map(e => e.name).join(', ')}</p>` : ''}
+            ${line.notes ? `<p class="text-xs italic text-stone-400">"${line.notes}"</p>` : ''}
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center gap-2">
+                <button data-qty="-1" data-id="${line.lineId}" class="cart-qty w-6 h-6 rounded-full border border-stone-300 dark:border-stone-600 grid place-items-center text-xs hover:bg-stone-100 dark:hover:bg-stone-800">−</button>
+                <span class="text-sm w-4 text-center">${line.qty}</span>
+                <button data-qty="1" data-id="${line.lineId}" class="cart-qty w-6 h-6 rounded-full border border-stone-300 dark:border-stone-600 grid place-items-center text-xs hover:bg-stone-100 dark:hover:bg-stone-800">+</button>
+              </div>
+              <span class="font-semibold text-sm text-terracotta-600 dark:text-terracotta-300">${money(line.unitPrice * line.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      cartBody.querySelectorAll('.cart-remove').forEach(btn => btn.addEventListener('click', () => removeFromCart(Number(btn.dataset.remove))));
+      cartBody.querySelectorAll('.cart-qty').forEach(btn => btn.addEventListener('click', () => changeQty(Number(btn.dataset.id), Number(btn.dataset.qty))));
+    }
+
+    const subtotal = cart.reduce((sum, l) => sum + l.unitPrice * l.qty, 0);
+    const freeDelivery = subtotal >= 60 && subtotal > 0;
+    const delivery = subtotal === 0 ? 0 : (freeDelivery ? 0 : 5.9);
+    const total = subtotal + delivery;
+
+    document.getElementById('cart-subtotal').textContent = money(subtotal);
+    document.getElementById('cart-delivery').textContent = subtotal === 0 ? money(0) : (freeDelivery ? 'FREE' : money(delivery));
+    document.getElementById('cart-total').textContent = money(total);
+    document.getElementById('cart-free-delivery-note').classList.toggle('hidden', !freeDelivery);
+    document.getElementById('cart-checkout').disabled = cart.length === 0;
+  }
+
+  document.getElementById('cart-checkout').addEventListener('click', () => {
+    if (cart.length === 0) return;
+    const orderNumber = 'CA-' + Math.floor(1000 + Math.random() * 9000);
+    cartBody.innerHTML = `
+      <div class="h-full flex flex-col items-center justify-center text-center py-10">
+        <div class="w-16 h-16 rounded-full bg-olive-100 grid place-items-center mb-5">
+          <svg class="w-8 h-8 text-olive-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+        </div>
+        <h4 class="font-display text-xl font-bold">Order Confirmed!</h4>
+        <p class="text-sm text-stone-500 mt-2">Order <strong>#${orderNumber}</strong> is being fired up.</p>
+        <p class="text-sm text-stone-500">Estimated delivery: 30&ndash;45 minutes.</p>
+        <button id="cart-new-order" class="mt-6 text-sm font-semibold text-terracotta-600 hover:underline">Place another order</button>
+      </div>`;
+    cartFooter.classList.add('hidden');
+    document.getElementById('cart-new-order').addEventListener('click', () => {
+      cart = [];
+      renderCart();
+      cartFooter.classList.remove('hidden');
+      closeCart();
+    });
+  });
+
+  renderCart();
+
+  /* ---------------------------------------------------------
+   * RESERVATION FORM
+   * --------------------------------------------------------- */
+  const resDate = document.getElementById('res-date');
+  resDate.min = new Date().toISOString().split('T')[0];
+
+  const reservationForm = document.getElementById('reservation-form');
+  reservationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('res-name').value;
+    const date = document.getElementById('res-date').value;
+    const time = document.getElementById('res-time').value;
+    const guests = document.getElementById('res-guests').value;
+
+    const formatted = date ? new Date(date + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+
+    document.getElementById('reservation-summary').textContent =
+      `${name}, table for ${guests} on ${formatted} at ${time}. A confirmation has been sent to your email.`;
+    reservationForm.classList.add('hidden');
+    document.getElementById('reservation-success').classList.remove('hidden');
+  });
+
+  document.getElementById('reservation-reset').addEventListener('click', () => {
+    reservationForm.reset();
+    resDate.min = new Date().toISOString().split('T')[0];
+    reservationForm.classList.remove('hidden');
+    document.getElementById('reservation-success').classList.add('hidden');
+  });
+
+  /* ---------------------------------------------------------
+   * LOYALTY + NEWSLETTER (front-end only demo)
+   * --------------------------------------------------------- */
+  document.getElementById('loyalty-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.classList.add('hidden');
+    document.getElementById('loyalty-success').classList.remove('hidden');
+  });
+
+  document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.reset();
+    document.getElementById('newsletter-success').classList.remove('hidden');
+  });
+
+  /* ---------------------------------------------------------
+   * GALLERY + LIGHTBOX
+   * --------------------------------------------------------- */
+  const GALLERY = [
+    { img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70', alt: 'Cent Anni dining room interior' },
+    { img: 'https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=800&q=70', alt: 'Close up of a wood-fired pizza' },
+    { img: 'https://images.unsplash.com/photo-1607330289024-1535c6b4e1c1?auto=format&fit=crop&w=800&q=70', alt: 'Antipasto board with cured meats' },
+    { img: 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=70', alt: 'Fresh pasta being plated' },
+    { img: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=70', alt: 'Chef working the wood-fired oven' },
+    { img: 'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=70', alt: 'Sliced pizza on a wooden board' },
+    { img: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=70', alt: 'Glass of red wine on the table' },
+    { img: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?auto=format&fit=crop&w=800&q=70', alt: 'Tiramisu dusted with cocoa' },
+  ];
+
+  const galleryGrid = document.getElementById('gallery-grid');
+  galleryGrid.innerHTML = GALLERY.map((g, i) => `
+    <img data-lightbox-img data-index="${i}" src="${g.img}" alt="${g.alt}" loading="lazy" class="mb-4 w-full rounded-2xl break-inside-avoid hover:opacity-90 transition-opacity">
+  `).join('');
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  galleryGrid.querySelectorAll('[data-lightbox-img]').forEach(imgEl => {
+    imgEl.addEventListener('click', () => {
+      lightboxImg.src = imgEl.src.replace('w=800', 'w=1600');
+      lightboxImg.alt = imgEl.alt;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    });
+  });
+  function closeLightbox() {
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+  }
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeLightbox(); closeItemModal(); closeCart(); closeMobileNav(); }
+  });
+
+  /* ---------------------------------------------------------
+   * FOOTER YEAR
+   * --------------------------------------------------------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dandelion Lounge &amp; Eatery — All-Day Cafe in Dandenong</title>
+<meta name="description" content="Dandelion Lounge & Eatery — an all-day cafe-restaurant in Dandenong, Melbourne. Order online, reserve a table, and join our loyalty program." />
+
+<!-- Tailwind CSS (Play CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          display: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          forest: {
+            50: '#f4f7f1', 100: '#e6ede0', 200: '#cddcc1', 300: '#aac498',
+            400: '#84a86e', 500: '#638b4d', 600: '#4c6f3b', 700: '#3d5931',
+            800: '#33482a', 900: '#2c3d25', 950: '#16210f',
+          },
+          clay: {
+            50: '#fdf5ee', 100: '#faead9', 200: '#f3d1ac', 300: '#eab179',
+            400: '#e08c4c', 500: '#d66d2b', 600: '#b8531f', 700: '#943f1c',
+            800: '#78341d', 900: '#622c19',
+          },
+          cream: {
+            50: '#fffdf8', 100: '#fbf6ea', 200: '#f4ead2',
+          },
+        },
+        animation: {
+          'fade-up': 'fadeUp 0.7s ease-out forwards',
+          'pop-in': 'popIn 0.25s ease-out forwards',
+          'marquee-slow': 'marquee 30s linear infinite',
+        },
+        keyframes: {
+          fadeUp: { '0%': { opacity: 0, transform: 'translateY(24px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          popIn: { '0%': { opacity: 0, transform: 'scale(.95)' }, '100%': { opacity: 1, transform: 'scale(1)' } },
+          marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+        },
+      },
+    },
+  };
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  html { scroll-behavior: smooth; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease-out, transform .6s ease-out; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .skip-link:focus { transform: translateY(0); }
+  [x-cloak] { display: none !important; }
+  .tab-underline { position: relative; }
+  .tab-underline[aria-selected="true"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+    background: currentColor; border-radius: 9999px;
+  }
+</style>
+</head>
+
+<body class="bg-cream-50 text-forest-900 dark:bg-forest-950 dark:text-cream-100 font-sans antialiased transition-colors duration-300">
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link fixed -translate-y-16 focus:translate-y-0 top-2 left-2 z-[100] bg-forest-800 text-cream-50 px-4 py-2 rounded-md transition-transform">
+  Skip to main content
+</a>
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-40 bg-cream-50/90 dark:bg-forest-950/90 backdrop-blur border-b border-forest-100 dark:border-forest-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2 group" aria-label="Dandelion Lounge & Eatery home">
+        <span class="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-forest-700 text-cream-50 dark:bg-clay-500 transition-transform group-hover:rotate-12">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M12 2c-1.5 3-3 5-3 8a3 3 0 106 0c0-3-1.5-5-3-8zm0 20a7 7 0 007-7c0-1.5-.5-2.5-1-3.3-.7 2-2.3 3.6-4.3 4.1a5 5 0 01-3.4 0c-2-.5-3.6-2.1-4.3-4.1-.5.8-1 1.8-1 3.3a7 7 0 007 7z"/></svg>
+        </span>
+        <span class="font-display font-semibold text-lg md:text-xl tracking-tight">Dandelion <span class="text-clay-600 dark:text-clay-400">Lounge</span></span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <a href="#menu" class="text-sm font-medium hover:text-clay-600 dark:hover:text-clay-400 transition-colors">Menu</a>
+        <a href="#about" class="text-sm font-medium hover:text-clay-600 dark:hover:text-clay-400 transition-colors">About</a>
+        <a href="#gallery" class="text-sm font-medium hover:text-clay-600 dark:hover:text-clay-400 transition-colors">Gallery</a>
+        <a href="#testimonials" class="text-sm font-medium hover:text-clay-600 dark:hover:text-clay-400 transition-colors">Reviews</a>
+        <a href="#reserve" class="text-sm font-medium hover:text-clay-600 dark:hover:text-clay-400 transition-colors">Reserve</a>
+        <a href="#location" class="text-sm font-medium hover:text-clay-600 dark:hover:text-clay-400 transition-colors">Location</a>
+        <button type="button" data-open-loyalty class="text-sm font-medium text-forest-700 dark:text-clay-300 hover:text-clay-600 dark:hover:text-clay-400 transition-colors">
+          Loyalty
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 md:gap-3">
+        <!-- Dark mode toggle -->
+        <button id="theme-toggle" type="button"
+          class="h-10 w-10 inline-flex items-center justify-center rounded-full border border-forest-200 dark:border-forest-700 hover:bg-forest-100 dark:hover:bg-forest-800 transition-colors"
+          aria-label="Toggle dark mode" aria-pressed="false">
+          <svg id="icon-sun" class="h-5 w-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5M12 19.5V21M4.22 4.22l1.06 1.06M18.72 18.72l1.06 1.06M3 12h1.5M19.5 12H21M4.22 19.78l1.06-1.06M18.72 5.28l1.06-1.06M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/></svg>
+          <svg id="icon-moon" class="h-5 w-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <!-- Order online CTA (desktop) -->
+        <a href="#menu" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-clay-600 hover:bg-clay-700 text-cream-50 text-sm font-semibold px-4 py-2.5 shadow-sm shadow-clay-900/10 transition-colors">
+          Order Online
+        </a>
+
+        <!-- Cart button -->
+        <button id="cart-open-btn" type="button" class="relative h-10 w-10 inline-flex items-center justify-center rounded-full border border-forest-200 dark:border-forest-700 hover:bg-forest-100 dark:hover:bg-forest-800 transition-colors" aria-label="Open cart, 0 items">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.937-4.694 2.436-7.152.144-.712-.415-1.354-1.14-1.354H6.106M7.5 14.25L5.106 5.165M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-forest-700 dark:bg-clay-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-full border border-forest-200 dark:border-forest-700" aria-label="Open main menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="icon-hamburger" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
+          <svg id="icon-close" class="h-5 w-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile nav panel -->
+  <nav id="mobile-menu" class="lg:hidden hidden border-t border-forest-100 dark:border-forest-800 bg-cream-50 dark:bg-forest-950" aria-label="Mobile">
+    <div class="px-4 py-4 flex flex-col gap-1">
+      <a href="#menu" class="mobile-link px-3 py-2.5 rounded-lg font-medium hover:bg-forest-100 dark:hover:bg-forest-800">Menu</a>
+      <a href="#about" class="mobile-link px-3 py-2.5 rounded-lg font-medium hover:bg-forest-100 dark:hover:bg-forest-800">About</a>
+      <a href="#gallery" class="mobile-link px-3 py-2.5 rounded-lg font-medium hover:bg-forest-100 dark:hover:bg-forest-800">Gallery</a>
+      <a href="#testimonials" class="mobile-link px-3 py-2.5 rounded-lg font-medium hover:bg-forest-100 dark:hover:bg-forest-800">Reviews</a>
+      <a href="#reserve" class="mobile-link px-3 py-2.5 rounded-lg font-medium hover:bg-forest-100 dark:hover:bg-forest-800">Reserve</a>
+      <a href="#location" class="mobile-link px-3 py-2.5 rounded-lg font-medium hover:bg-forest-100 dark:hover:bg-forest-800">Location</a>
+      <button type="button" data-open-loyalty class="mobile-link text-left px-3 py-2.5 rounded-lg font-medium text-clay-600 dark:text-clay-400 hover:bg-forest-100 dark:hover:bg-forest-800">Join Loyalty Program</button>
+      <a href="#menu" class="mt-2 inline-flex justify-center items-center gap-1.5 rounded-full bg-clay-600 text-cream-50 text-sm font-semibold px-4 py-3">Order Online</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-br from-forest-800 via-forest-700 to-clay-700 dark:from-forest-950 dark:via-forest-900 dark:to-forest-800"></div>
+  <div class="absolute -z-10 inset-0 opacity-20 mix-blend-overlay" style="background-image:radial-gradient(circle at 20% 20%, white 0, transparent 35%), radial-gradient(circle at 80% 60%, white 0, transparent 30%);"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="text-cream-50 reveal">
+      <p class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide uppercase bg-white/10 border border-white/20 rounded-full px-3 py-1.5 mb-5">
+        <span class="h-1.5 w-1.5 rounded-full bg-clay-300 animate-pulse"></span>
+        Open daily · 7am – 9pm · Dandenong, VIC
+      </p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
+        Slow mornings, <span class="text-clay-300">warm plates,</span><br class="hidden sm:block"> good company.
+      </h1>
+      <p class="mt-6 text-lg text-cream-100/90 max-w-lg">
+        Dandelion Lounge &amp; Eatery is Dandenong's all-day cafe for honest coffee, seasonal share plates
+        and a menu built around fresh, local produce &mdash; from sunrise breakfasts to unhurried dinners.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#menu" class="inline-flex items-center gap-2 rounded-full bg-clay-600 hover:bg-clay-500 text-white font-semibold px-6 py-3.5 shadow-lg shadow-black/20 transition-transform hover:-translate-y-0.5">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.937-4.694 2.436-7.152.144-.712-.415-1.354-1.14-1.354H6.106M7.5 14.25L5.106 5.165"/></svg>
+          Order Online
+        </a>
+        <a href="#reserve" class="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3.5 backdrop-blur transition-transform hover:-translate-y-0.5">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+          Reserve a Table
+        </a>
+      </div>
+
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+        <div>
+          <dt class="sr-only">Google rating</dt>
+          <dd class="font-display font-bold text-2xl">4.9<span class="text-clay-300">★</span></dd>
+          <dd class="text-xs text-cream-100/80">Google Reviews</dd>
+        </div>
+        <div>
+          <dt class="sr-only">Years serving Dandenong</dt>
+          <dd class="font-display font-bold text-2xl">8+</dd>
+          <dd class="text-xs text-cream-100/80">Years in Dandenong</dd>
+        </div>
+        <div>
+          <dt class="sr-only">Menu items</dt>
+          <dd class="font-display font-bold text-2xl">40+</dd>
+          <dd class="text-xs text-cream-100/80">Menu Dishes</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative reveal" style="transition-delay:120ms">
+      <div class="absolute -inset-4 rounded-[2rem] bg-clay-400/30 blur-2xl -z-10"></div>
+      <img
+        src="https://placehold.co/900x1000/33482a/fbf6ea?text=Signature%20Brunch%20Board"
+        alt="Placeholder photo of Dandelion Lounge's signature brunch board"
+        class="w-full h-[420px] sm:h-[500px] lg:h-[560px] object-cover rounded-[2rem] shadow-2xl ring-1 ring-white/20"
+        loading="eager" width="900" height="1000" />
+      <div class="absolute -bottom-6 -left-6 hidden sm:flex items-center gap-3 bg-white dark:bg-forest-900 rounded-2xl shadow-xl p-4 max-w-[220px] animate-fade-up">
+        <img src="https://placehold.co/80x80/d66d2b/fffdf8?text=%E2%98%95" alt="" class="h-12 w-12 rounded-full object-cover" aria-hidden="true" />
+        <div>
+          <p class="text-sm font-semibold text-forest-900 dark:text-cream-50">Small-batch coffee</p>
+          <p class="text-xs text-forest-600 dark:text-cream-100/70">Roasted locally, poured fresh</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFO STRIP ============ -->
+<section class="bg-forest-800 text-cream-50" aria-label="Quick information">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+      <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-clay-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9" stroke-linecap="round"/></svg>Mon–Sun, 7:00am–9:00pm</span>
+      <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-clay-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>128 Lonsdale St, Dandenong VIC 3175</span>
+      <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-clay-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a1.5 1.5 0 001.5-1.5v-2.6a1.125 1.125 0 00-.852-1.09l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a11.25 11.25 0 01-6.347-6.347l1.293-.97a1.125 1.125 0 00.417-1.173L7.09 3.852A1.125 1.125 0 006 3H3.75A1.5 1.5 0 002.25 4.5v2.25z"/></svg>(03) 9123 4567</span>
+    </div>
+    <a href="#reserve" class="font-semibold text-clay-300 hover:text-clay-200 whitespace-nowrap">Reserve for tonight →</a>
+  </div>
+</section>
+
+<!-- ============ MENU / ORDERING ============ -->
+<section id="menu" class="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="menu-heading">
+  <div class="max-w-2xl mx-auto text-center reveal">
+    <p class="text-sm font-semibold uppercase tracking-wide text-clay-600 dark:text-clay-400">Order Online</p>
+    <h2 id="menu-heading" class="mt-2 font-display font-bold text-3xl sm:text-4xl">Our Menu</h2>
+    <p class="mt-4 text-forest-700 dark:text-cream-100/70">Pick a category, customise it your way, and check out in minutes for pickup or delivery.</p>
+  </div>
+
+  <!-- Category tabs -->
+  <div class="mt-10 flex justify-center">
+    <div id="menu-tabs" role="tablist" aria-label="Menu categories" class="inline-flex flex-wrap justify-center gap-1 bg-forest-100 dark:bg-forest-900 rounded-full p-1.5">
+      <button role="tab" aria-selected="true" aria-controls="panel-breakfast" id="tab-breakfast" data-category="breakfast" class="menu-tab tab-underline text-forest-900 dark:text-cream-50 px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-forest-700 shadow-sm">Breakfast</button>
+      <button role="tab" aria-selected="false" aria-controls="panel-lunch" id="tab-lunch" data-category="lunch" class="menu-tab tab-underline text-forest-700 dark:text-cream-100/80 px-4 py-2 rounded-full text-sm font-semibold hover:text-forest-900 dark:hover:text-cream-50">Lunch &amp; Bowls</button>
+      <button role="tab" aria-selected="false" aria-controls="panel-drinks" id="tab-drinks" data-category="drinks" class="menu-tab tab-underline text-forest-700 dark:text-cream-100/80 px-4 py-2 rounded-full text-sm font-semibold hover:text-forest-900 dark:hover:text-cream-50">Coffee &amp; Drinks</button>
+      <button role="tab" aria-selected="false" aria-controls="panel-desserts" id="tab-desserts" data-category="desserts" class="menu-tab tab-underline text-forest-700 dark:text-cream-100/80 px-4 py-2 rounded-full text-sm font-semibold hover:text-forest-900 dark:hover:text-cream-50">Desserts</button>
+    </div>
+  </div>
+
+  <!-- Breakfast panel -->
+  <div id="panel-breakfast" role="tabpanel" aria-labelledby="tab-breakfast" class="menu-panel mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/4c6f3b/fffdf8?text=Dandelion%20Brunch%20Bowl" alt="Dandelion brunch bowl with poached eggs, avocado and greens" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Dandelion Brunch Bowl</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$18.50</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Poached eggs, smashed avocado, heirloom tomato, sourdough, chilli oil.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Customisable</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="brunch-bowl" data-name="Dandelion Brunch Bowl" data-price="18.50" data-customisable="true">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/b8531f/fffdf8?text=Shakshuka" alt="Shakshuka baked eggs in spiced tomato sauce" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Spiced Shakshuka</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$19.00</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Baked eggs, slow-cooked tomato &amp; capsicum, feta, grilled flatbread.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Customisable</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="shakshuka" data-name="Spiced Shakshuka" data-price="19.00" data-customisable="true">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/84a86e/2c3d25?text=Buttermilk%20Pancakes" alt="Stack of buttermilk pancakes with fruit and syrup" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Buttermilk Pancakes</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$16.00</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Native honey, seasonal fruit, mascarpone, toasted almonds.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Ready to order</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="pancakes" data-name="Buttermilk Pancakes" data-price="16.00">Add +</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Lunch panel -->
+  <div id="panel-lunch" role="tabpanel" aria-labelledby="tab-lunch" class="menu-panel hidden mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/3d5931/fffdf8?text=Harvest%20Grain%20Bowl" alt="Harvest grain bowl with roasted vegetables" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Harvest Grain Bowl</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$21.50</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Quinoa, roasted pumpkin, chickpeas, kale, tahini dressing.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Customisable</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="grain-bowl" data-name="Harvest Grain Bowl" data-price="21.50" data-customisable="true">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/622c19/fffdf8?text=Peri-Peri%20Chicken" alt="Peri-peri grilled chicken with sides" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Peri-Peri Chicken Plate</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$24.00</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Char-grilled chicken, rice pilaf, charred corn, garlic sauce.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Customisable</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="peri-chicken" data-name="Peri-Peri Chicken Plate" data-price="24.00" data-customisable="true">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/aac498/2c3d25?text=Garden%20Salad" alt="Fresh garden salad bowl" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Dandenong Garden Salad</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$15.50</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Mixed leaves, market vegetables, herb vinaigrette, seed crumble.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Ready to order</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="garden-salad" data-name="Dandenong Garden Salad" data-price="15.50">Add +</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Drinks panel -->
+  <div id="panel-drinks" role="tabpanel" aria-labelledby="tab-drinks" class="menu-panel hidden mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/78341d/fffdf8?text=Flat%20White" alt="Flat white coffee in a ceramic cup" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Flat White</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$4.80</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Locally roasted single-origin beans, silky micro-foam.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Customisable</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="flat-white" data-name="Flat White" data-price="4.80" data-customisable="true">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/e08c4c/2c3d25?text=Turmeric%20Latte" alt="Golden turmeric latte" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Golden Turmeric Latte</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$5.50</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Turmeric, ginger, cinnamon, choice of milk.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Customisable</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="turmeric-latte" data-name="Golden Turmeric Latte" data-price="5.50" data-customisable="true">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/638b4d/fffdf8?text=Fresh%20Juice" alt="Fresh pressed orange and carrot juice" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Sunrise Pressed Juice</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$7.00</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Orange, carrot, ginger &amp; turmeric, cold-pressed daily.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Ready to order</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="pressed-juice" data-name="Sunrise Pressed Juice" data-price="7.00">Add +</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Desserts panel -->
+  <div id="panel-desserts" role="tabpanel" aria-labelledby="tab-desserts" class="menu-panel hidden mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/943f1c/fffdf8?text=Basque%20Cheesecake" alt="Burnt Basque cheesecake slice" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Burnt Basque Cheesecake</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$9.50</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">Caramelised top, creamy centre, served with berry compote.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Ready to order</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="cheesecake" data-name="Burnt Basque Cheesecake" data-price="9.50">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/2c3d25/fbf6ea?text=Chocolate%20Tart" alt="Rich chocolate tart slice" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Dark Chocolate Tart</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$8.50</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">70% dark chocolate ganache, hazelnut crumb, sea salt.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Ready to order</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="choc-tart" data-name="Dark Chocolate Tart" data-price="8.50">Add +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal group bg-white dark:bg-forest-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-forest-100 dark:border-forest-800">
+      <img src="https://placehold.co/500x320/eab179/2c3d25?text=Banana%20Bread" alt="Toasted banana bread with butter" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="320" />
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-semibold text-lg">Toasted Banana Bread</h3>
+          <span class="font-semibold text-clay-600 dark:text-clay-400 whitespace-nowrap">$7.50</span>
+        </div>
+        <p class="mt-1.5 text-sm text-forest-600 dark:text-cream-100/70">House-baked, whipped honey butter, toasted walnuts.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-xs font-medium text-forest-500 dark:text-cream-100/50">Ready to order</span>
+          <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white text-sm font-semibold px-4 py-2 transition-colors"
+            data-id="banana-bread" data-name="Toasted Banana Bread" data-price="7.50">Add +</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ LOYALTY PROMO BANNER ============ -->
+<section class="bg-clay-600 dark:bg-clay-700">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-cream-50">
+    <div class="text-center md:text-left">
+      <h2 class="font-display font-bold text-2xl">Join the Dandelion Rewards program</h2>
+      <p class="mt-1 text-cream-50/90">Earn points on every order, get a free coffee on sign-up, and a treat on your birthday.</p>
+    </div>
+    <button type="button" data-open-loyalty class="shrink-0 inline-flex items-center gap-2 rounded-full bg-white text-clay-700 font-semibold px-6 py-3 hover:bg-cream-100 transition-colors">
+      Sign Up Free
+    </button>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center" aria-labelledby="about-heading">
+  <div class="reveal order-2 lg:order-1">
+    <p class="text-sm font-semibold uppercase tracking-wide text-clay-600 dark:text-clay-400">Our Story</p>
+    <h2 id="about-heading" class="mt-2 font-display font-bold text-3xl sm:text-4xl">Rooted in Dandenong, grown with community</h2>
+    <p class="mt-5 text-forest-700 dark:text-cream-100/80 leading-relaxed">
+      Since 2017, Dandelion Lounge &amp; Eatery has brought together the flavours of Dandenong's
+      diverse community under one warm, plant-filled roof. We partner with local growers and
+      roasters to build a menu that changes with the seasons &mdash; from hearty breakfasts to
+      relaxed evening share plates.
+    </p>
+    <p class="mt-4 text-forest-700 dark:text-cream-100/80 leading-relaxed">
+      Every dish is made from scratch in our open kitchen, and every cup of coffee is poured
+      with care. Come for the food, stay for the conversation.
+    </p>
+    <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div class="flex items-center gap-3">
+        <span class="h-10 w-10 rounded-full bg-forest-100 dark:bg-forest-800 flex items-center justify-center text-forest-700 dark:text-clay-300">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-4.9-3.6-4.9 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+        </span>
+        <span class="text-sm font-medium">Locally sourced</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="h-10 w-10 rounded-full bg-forest-100 dark:bg-forest-800 flex items-center justify-center text-forest-700 dark:text-clay-300">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </span>
+        <span class="text-sm font-medium">Made fresh daily</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="h-10 w-10 rounded-full bg-forest-100 dark:bg-forest-800 flex items-center justify-center text-forest-700 dark:text-clay-300">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-5.13a4 4 0 100-8 4 4 0 000 8zm6 3a4 4 0 100-8 4 4 0 000 8zm-12 0a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        </span>
+        <span class="text-sm font-medium">Family &amp; pet friendly</span>
+      </div>
+    </div>
+  </div>
+  <div class="relative reveal order-1 lg:order-2" style="transition-delay:100ms">
+    <img src="https://placehold.co/900x700/aac498/2c3d25?text=Our%20Open%20Kitchen" alt="Placeholder photo of Dandelion Lounge's open kitchen and dining room" class="w-full h-[340px] sm:h-[420px] object-cover rounded-2xl shadow-xl" loading="lazy" width="900" height="700" />
+  </div>
+</section>
+
+<!-- ============ GALLERY (MASONRY) ============ -->
+<section id="gallery" class="py-20 md:py-28 bg-forest-50 dark:bg-forest-900/40" aria-labelledby="gallery-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <p class="text-sm font-semibold uppercase tracking-wide text-clay-600 dark:text-clay-400">Gallery</p>
+      <h2 id="gallery-heading" class="mt-2 font-display font-bold text-3xl sm:text-4xl">A taste of the lounge</h2>
+    </div>
+
+    <div class="mt-10 columns-2 sm:columns-3 gap-4 [column-fill:_balance]">
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Weekend brunch spread">
+        <img src="https://placehold.co/600x800/4c6f3b/fffdf8?text=Photo+1" alt="Gallery photo 1: weekend brunch spread" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Latte art from our baristas">
+        <img src="https://placehold.co/600x500/d66d2b/fffdf8?text=Photo+2" alt="Gallery photo 2: latte art from our baristas" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Sunlit indoor dining room">
+        <img src="https://placehold.co/600x700/3d5931/fffdf8?text=Photo+3" alt="Gallery photo 3: sunlit indoor dining room" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Plant-filled courtyard seating">
+        <img src="https://placehold.co/600x600/aac498/2c3d25?text=Photo+4" alt="Gallery photo 4: plant-filled courtyard seating" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Fresh pastry case">
+        <img src="https://placehold.co/600x780/943f1c/fffdf8?text=Photo+5" alt="Gallery photo 5: fresh pastry case" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Evening share plates">
+        <img src="https://placehold.co/600x520/622c19/fffdf8?text=Photo+6" alt="Gallery photo 6: evening share plates" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Our friendly team">
+        <img src="https://placehold.co/600x750/638b4d/fffdf8?text=Photo+7" alt="Gallery photo 7: our friendly team" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Seasonal dessert specials">
+        <img src="https://placehold.co/600x600/e08c4c/2c3d25?text=Photo+8" alt="Gallery photo 8: seasonal dessert specials" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+      <button type="button" class="gallery-item block w-full mb-4 break-inside-avoid rounded-xl overflow-hidden group focus:outline-none focus-visible:ring-4 focus-visible:ring-clay-400" data-caption="Weekend live acoustic sets">
+        <img src="https://placehold.co/600x680/2c3d25/fbf6ea?text=Photo+9" alt="Gallery photo 9: weekend live acoustic sets" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" class="py-20 md:py-28 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="testimonials-heading">
+  <div class="max-w-2xl mx-auto text-center reveal">
+    <p class="text-sm font-semibold uppercase tracking-wide text-clay-600 dark:text-clay-400">Testimonials</p>
+    <h2 id="testimonials-heading" class="mt-2 font-display font-bold text-3xl sm:text-4xl">What our guests say</h2>
+  </div>
+
+  <div class="mt-12 relative reveal">
+    <div id="testimonial-track" class="overflow-hidden" role="region" aria-roledescription="carousel" aria-label="Customer testimonials">
+      <div id="testimonial-slides" class="flex transition-transform duration-500 ease-out">
+
+        <figure class="w-full shrink-0 px-2" aria-roledescription="slide" aria-label="1 of 4">
+          <blockquote class="bg-white dark:bg-forest-900 rounded-2xl shadow-sm border border-forest-100 dark:border-forest-800 p-8 text-center">
+            <div class="flex justify-center gap-1 text-clay-500" aria-hidden="true">★★★★★</div>
+            <p class="mt-4 text-lg text-forest-800 dark:text-cream-100/90">"Hands-down the best brunch spot in Dandenong. The brunch bowl is incredible and the staff remember your order."</p>
+            <figcaption class="mt-5 flex items-center justify-center gap-3">
+              <img src="https://placehold.co/60x60/4c6f3b/fffdf8?text=AT" alt="" class="h-10 w-10 rounded-full" aria-hidden="true" />
+              <span class="text-sm font-semibold">Amara T.</span>
+            </figcaption>
+          </blockquote>
+        </figure>
+
+        <figure class="w-full shrink-0 px-2" aria-roledescription="slide" aria-label="2 of 4">
+          <blockquote class="bg-white dark:bg-forest-900 rounded-2xl shadow-sm border border-forest-100 dark:border-forest-800 p-8 text-center">
+            <div class="flex justify-center gap-1 text-clay-500" aria-hidden="true">★★★★★</div>
+            <p class="mt-4 text-lg text-forest-800 dark:text-cream-100/90">"Cosy, warm, and the coffee is consistently excellent. It's become our Sunday ritual."</p>
+            <figcaption class="mt-5 flex items-center justify-center gap-3">
+              <img src="https://placehold.co/60x60/d66d2b/fffdf8?text=JM" alt="" class="h-10 w-10 rounded-full" aria-hidden="true" />
+              <span class="text-sm font-semibold">Jordan M.</span>
+            </figcaption>
+          </blockquote>
+        </figure>
+
+        <figure class="w-full shrink-0 px-2" aria-roledescription="slide" aria-label="3 of 4">
+          <blockquote class="bg-white dark:bg-forest-900 rounded-2xl shadow-sm border border-forest-100 dark:border-forest-800 p-8 text-center">
+            <div class="flex justify-center gap-1 text-clay-500" aria-hidden="true">★★★★★</div>
+            <p class="mt-4 text-lg text-forest-800 dark:text-cream-100/90">"Booked a table for 8 with the online reservation tool — smooth process and they nailed our order."</p>
+            <figcaption class="mt-5 flex items-center justify-center gap-3">
+              <img src="https://placehold.co/60x60/3d5931/fffdf8?text=PK" alt="" class="h-10 w-10 rounded-full" aria-hidden="true" />
+              <span class="text-sm font-semibold">Priya K.</span>
+            </figcaption>
+          </blockquote>
+        </figure>
+
+        <figure class="w-full shrink-0 px-2" aria-roledescription="slide" aria-label="4 of 4">
+          <blockquote class="bg-white dark:bg-forest-900 rounded-2xl shadow-sm border border-forest-100 dark:border-forest-800 p-8 text-center">
+            <div class="flex justify-center gap-1 text-clay-500" aria-hidden="true">★★★★★</div>
+            <p class="mt-4 text-lg text-forest-800 dark:text-cream-100/90">"Loyalty points added up fast and the birthday treat was a lovely surprise. Great local spot."</p>
+            <figcaption class="mt-5 flex items-center justify-center gap-3">
+              <img src="https://placehold.co/60x60/78341d/fffdf8?text=SN" alt="" class="h-10 w-10 rounded-full" aria-hidden="true" />
+              <span class="text-sm font-semibold">Sam N.</span>
+            </figcaption>
+          </blockquote>
+        </figure>
+
+      </div>
+    </div>
+
+    <button id="testimonial-prev" type="button" class="absolute top-1/2 -translate-y-1/2 -left-2 sm:-left-6 h-10 w-10 rounded-full bg-white dark:bg-forest-800 shadow-md flex items-center justify-center hover:bg-forest-100 dark:hover:bg-forest-700" aria-label="Previous testimonial">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button id="testimonial-next" type="button" class="absolute top-1/2 -translate-y-1/2 -right-2 sm:-right-6 h-10 w-10 rounded-full bg-white dark:bg-forest-800 shadow-md flex items-center justify-center hover:bg-forest-100 dark:hover:bg-forest-700" aria-label="Next testimonial">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div id="testimonial-dots" class="mt-6 flex justify-center gap-2" role="tablist" aria-label="Choose testimonial"></div>
+  </div>
+</section>
+
+<!-- ============ RESERVATIONS ============ -->
+<section id="reserve" class="py-20 md:py-28 bg-forest-800 dark:bg-forest-950" aria-labelledby="reserve-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <p class="text-sm font-semibold uppercase tracking-wide text-clay-300">Reserve a Table</p>
+      <h2 id="reserve-heading" class="mt-2 font-display font-bold text-3xl sm:text-4xl text-cream-50">Book your visit</h2>
+      <p class="mt-4 text-cream-100/80">Pick a date and time below — availability updates instantly. This demo calendar simulates real-time slot availability.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-5 gap-8 reveal">
+      <!-- Calendar -->
+      <div class="lg:col-span-3 bg-white dark:bg-forest-900 rounded-2xl shadow-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <button id="cal-prev" type="button" class="h-9 w-9 rounded-full hover:bg-forest-100 dark:hover:bg-forest-800 flex items-center justify-center" aria-label="Previous month">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h3 id="cal-month-label" class="font-display font-semibold text-lg" aria-live="polite">Month Year</h3>
+          <button id="cal-next" type="button" class="h-9 w-9 rounded-full hover:bg-forest-100 dark:hover:bg-forest-800 flex items-center justify-center" aria-label="Next month">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-forest-500 dark:text-cream-100/60 mb-2">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div id="cal-grid" class="grid grid-cols-7 gap-1" role="grid" aria-label="Choose a reservation date"></div>
+
+        <div class="mt-6">
+          <h4 class="text-sm font-semibold mb-3">Available times <span id="cal-selected-date" class="font-normal text-forest-500 dark:text-cream-100/60"></span></h4>
+          <div id="time-slots" class="flex flex-wrap gap-2" aria-live="polite">
+            <p class="text-sm text-forest-500 dark:text-cream-100/50">Select a date to see available times.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reservation form -->
+      <form id="reservation-form" class="lg:col-span-2 bg-white dark:bg-forest-900 rounded-2xl shadow-xl p-6 flex flex-col gap-4" novalidate>
+        <div id="reservation-success" class="hidden text-center py-8" role="status" aria-live="assertive">
+          <svg class="h-14 w-14 mx-auto text-forest-600 dark:text-clay-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l2.25 2.25L15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <h4 class="mt-3 font-display font-semibold text-lg">Reservation confirmed!</h4>
+          <p id="reservation-summary" class="mt-1 text-sm text-forest-600 dark:text-cream-100/70"></p>
+          <button type="button" id="reservation-reset" class="mt-4 text-sm font-semibold text-clay-600 dark:text-clay-400 hover:underline">Make another booking</button>
+        </div>
+
+        <div id="reservation-fields" class="contents">
+          <h4 class="font-display font-semibold text-lg">Your details</h4>
+
+          <div>
+            <label for="res-name" class="block text-sm font-medium mb-1">Full name</label>
+            <input id="res-name" name="name" type="text" required autocomplete="name"
+              class="w-full rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clay-500" />
+            <p class="field-error hidden text-xs text-red-600 mt-1" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="res-email" class="block text-sm font-medium mb-1">Email</label>
+            <input id="res-email" name="email" type="email" required autocomplete="email"
+              class="w-full rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clay-500" />
+            <p class="field-error hidden text-xs text-red-600 mt-1" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="res-phone" class="block text-sm font-medium mb-1">Phone</label>
+            <input id="res-phone" name="phone" type="tel" required autocomplete="tel"
+              class="w-full rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clay-500" />
+            <p class="field-error hidden text-xs text-red-600 mt-1" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="res-guests" class="block text-sm font-medium mb-1">Guests</label>
+            <div class="flex items-center gap-3">
+              <button type="button" id="guests-minus" class="h-9 w-9 rounded-full border border-forest-200 dark:border-forest-700 flex items-center justify-center hover:bg-forest-100 dark:hover:bg-forest-800" aria-label="Decrease guest count">−</button>
+              <input id="res-guests" name="guests" type="number" min="1" max="12" value="2" readonly
+                class="w-14 text-center rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-2 py-2 text-sm" aria-live="polite" />
+              <button type="button" id="guests-plus" class="h-9 w-9 rounded-full border border-forest-200 dark:border-forest-700 flex items-center justify-center hover:bg-forest-100 dark:hover:bg-forest-800" aria-label="Increase guest count">+</button>
+            </div>
+          </div>
+
+          <p class="text-xs text-forest-500 dark:text-cream-100/50">Selected: <span id="selected-datetime-label" class="font-medium">no date/time chosen yet</span></p>
+
+          <button type="submit" class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-clay-600 hover:bg-clay-700 text-white font-semibold px-6 py-3 transition-colors">
+            Confirm Reservation
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="location" class="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-stretch" aria-labelledby="location-heading">
+  <div class="reveal">
+    <p class="text-sm font-semibold uppercase tracking-wide text-clay-600 dark:text-clay-400">Find Us</p>
+    <h2 id="location-heading" class="mt-2 font-display font-bold text-3xl sm:text-4xl">Visit Dandelion Lounge</h2>
+    <dl class="mt-6 space-y-4 text-forest-700 dark:text-cream-100/80">
+      <div class="flex gap-3">
+        <dt><svg class="h-5 w-5 text-clay-600 dark:text-clay-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg></dt>
+        <dd>128 Lonsdale Street, Dandenong VIC 3175, Australia</dd>
+      </div>
+      <div class="flex gap-3">
+        <dt><svg class="h-5 w-5 text-clay-600 dark:text-clay-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></dt>
+        <dd>Monday – Sunday, 7:00am – 9:00pm</dd>
+      </div>
+      <div class="flex gap-3">
+        <dt><svg class="h-5 w-5 text-clay-600 dark:text-clay-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a1.5 1.5 0 001.5-1.5v-2.6a1.125 1.125 0 00-.852-1.09l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a11.25 11.25 0 01-6.347-6.347l1.293-.97a1.125 1.125 0 00.417-1.173L7.09 3.852A1.125 1.125 0 006 3H3.75A1.5 1.5 0 002.25 4.5v2.25z"/></svg></dt>
+        <dd>(03) 9123 4567</dd>
+      </div>
+      <div class="flex gap-3">
+        <dt><svg class="h-5 w-5 text-clay-600 dark:text-clay-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></dt>
+        <dd>hello@dandelionlounge.com.au</dd>
+      </div>
+    </dl>
+    <a href="https://www.google.com/maps/search/?api=1&query=128+Lonsdale+Street+Dandenong+VIC+3175" target="_blank" rel="noopener noreferrer"
+      class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-700 hover:bg-forest-800 dark:bg-clay-600 dark:hover:bg-clay-500 text-white font-semibold px-6 py-3 transition-colors">
+      Get Directions
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 15.25V6.75H8.75M17 7L6.75 17.25"/></svg>
+    </a>
+  </div>
+
+  <div class="reveal min-h-[320px] rounded-2xl overflow-hidden shadow-lg relative bg-forest-100 dark:bg-forest-900 flex items-center justify-center" style="transition-delay:100ms" role="img" aria-label="Map placeholder showing Dandelion Lounge & Eatery location in Dandenong">
+    <img src="https://placehold.co/900x700/e6ede0/33482a?text=Map+Placeholder+%E2%80%94+128+Lonsdale+St%2C+Dandenong" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true" />
+    <span class="relative z-10 flex flex-col items-center gap-2 text-forest-800 dark:text-cream-50">
+      <svg class="h-10 w-10 text-clay-600 drop-shadow" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+    </span>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-forest-900 dark:bg-black/40 text-cream-100/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-clay-600 text-white">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M12 2c-1.5 3-3 5-3 8a3 3 0 106 0c0-3-1.5-5-3-8zm0 20a7 7 0 007-7c0-1.5-.5-2.5-1-3.3-.7 2-2.3 3.6-4.3 4.1a5 5 0 01-3.4 0c-2-.5-3.6-2.1-4.3-4.1-.5.8-1 1.8-1 3.3a7 7 0 007 7z"/></svg>
+        </span>
+        <span class="font-display font-semibold text-lg text-cream-50">Dandelion Lounge</span>
+      </div>
+      <p class="mt-4 text-sm">All-day cafe &amp; eatery serving Dandenong with honest food and warm hospitality.</p>
+      <div class="mt-5 flex gap-3">
+        <a href="#" aria-label="Dandelion Lounge on Instagram" class="h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .25 2.7.52.7.28 1.3.65 1.9 1.25.6.6.97 1.2 1.25 1.9.27.7.46 1.5.52 2.7.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 2-.52 2.7-.28.7-.65 1.3-1.25 1.9-.6.6-1.2.97-1.9 1.25-.7.27-1.5.46-2.7.52-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.25-2.7-.52-.7-.28-1.3-.65-1.9-1.25-.6-.6-.97-1.2-1.25-1.9-.27-.7-.46-1.5-.52-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-2 .52-2.7.28-.7.65-1.3 1.25-1.9.6-.6 1.2-.97 1.9-1.25.7-.27 1.5-.46 2.7-.52C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-.97.04-1.5.2-1.85.34-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.14.35-.3.88-.34 1.85C3.08 8.48 3.08 8.85 3.08 12s0 3.52.07 4.76c.04.97.2 1.5.34 1.85.18.47.4.8.75 1.15.35.35.68.57 1.15.75.35.14.88.3 1.85.34 1.24.07 1.61.07 4.76.07s3.52 0 4.76-.07c.97-.04 1.5-.2 1.85-.34.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.14-.35.3-.88.34-1.85.07-1.24.07-1.61.07-4.76s0-3.52-.07-4.76c-.04-.97-.2-1.5-.34-1.85a3.1 3.1 0 00-.75-1.15 3.1 3.1 0 00-1.15-.75c-.35-.14-.88-.3-1.85-.34C15.52 4 15.15 4 12 4zm0 3.4a4.6 4.6 0 110 9.2 4.6 4.6 0 010-9.2zm0 1.8a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6zm5.85-1.98a1.08 1.08 0 11-2.15 0 1.08 1.08 0 012.15 0z"/></svg>
+        </a>
+        <a href="#" aria-label="Dandelion Lounge on Facebook" class="h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3H13.5V8.4c0-.87.24-1.46 1.5-1.46h1.6V4.35C16.3 4.24 15.32 4.15 14.2 4.15c-2.3 0-3.87 1.4-3.87 3.98v2.37H7.8v3h2.53V21h3.17z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="Footer quick links">
+      <h3 class="font-display font-semibold text-cream-50">Quick Links</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="#menu" class="hover:text-cream-50">Order Online</a></li>
+        <li><a href="#reserve" class="hover:text-cream-50">Reservations</a></li>
+        <li><a href="#gallery" class="hover:text-cream-50">Gallery</a></li>
+        <li><a href="#about" class="hover:text-cream-50">About Us</a></li>
+        <li><button type="button" data-open-loyalty class="hover:text-cream-50">Loyalty Program</button></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="font-display font-semibold text-cream-50">Contact</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>128 Lonsdale Street, Dandenong VIC 3175</li>
+        <li>(03) 9123 4567</li>
+        <li>hello@dandelionlounge.com.au</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display font-semibold text-cream-50">Stay in the loop</h3>
+      <p class="mt-4 text-sm">Get seasonal menu drops and event news.</p>
+      <form class="mt-3 flex gap-2" onsubmit="event.preventDefault(); this.reset(); showToast('Thanks for subscribing!');">
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input id="newsletter-email" type="email" required placeholder="you@email.com"
+          class="min-w-0 flex-1 rounded-full bg-white/10 border border-white/20 px-4 py-2 text-sm placeholder-cream-100/50 text-cream-50 focus:outline-none focus:ring-2 focus:ring-clay-400" />
+        <button type="submit" class="rounded-full bg-clay-600 hover:bg-clay-500 px-4 py-2 text-sm font-semibold text-white">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-6 text-center text-xs text-cream-100/60">
+    &copy; <span id="footer-year"></span> Dandelion Lounge &amp; Eatery. All rights reserved. · Design concept for demonstration purposes.
+  </div>
+</footer>
+
+<!-- ============ FLOATING CART BUTTON (mobile quick access) ============ -->
+<button id="cart-fab" type="button" class="hidden fixed z-40 bottom-5 right-5 items-center gap-2 rounded-full bg-forest-800 dark:bg-clay-600 text-white shadow-2xl px-5 py-3.5 font-semibold text-sm hover:-translate-y-0.5 transition-transform" aria-label="View cart">
+  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.937-4.694 2.436-7.152.144-.712-.415-1.354-1.14-1.354H6.106M7.5 14.25L5.106 5.165"/></svg>
+  <span id="cart-fab-count">0 items</span>
+  <span id="cart-fab-total" class="border-l border-white/30 pl-2">$0.00</span>
+</button>
+
+<!-- ============ CART DRAWER ============ -->
+<div id="cart-overlay" class="hidden fixed inset-0 bg-black/50 z-50" aria-hidden="true"></div>
+<aside id="cart-drawer" class="hidden fixed z-50 top-0 right-0 h-full w-full sm:w-[420px] bg-white dark:bg-forest-950 shadow-2xl flex flex-col translate-x-full transition-transform duration-300"
+  role="dialog" aria-modal="true" aria-labelledby="cart-heading">
+  <div class="flex items-center justify-between p-5 border-b border-forest-100 dark:border-forest-800">
+    <h2 id="cart-heading" class="font-display font-semibold text-xl">Your Order</h2>
+    <button id="cart-close-btn" type="button" class="h-9 w-9 rounded-full hover:bg-forest-100 dark:hover:bg-forest-800 flex items-center justify-center" aria-label="Close cart">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div id="cart-items" class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+    <p id="cart-empty-msg" class="text-sm text-forest-500 dark:text-cream-100/50 text-center py-16">Your cart is empty. Add something delicious!</p>
+  </div>
+
+  <div class="border-t border-forest-100 dark:border-forest-800 p-5 space-y-3">
+    <div class="flex justify-between text-sm">
+      <span class="text-forest-600 dark:text-cream-100/70">Subtotal</span>
+      <span id="cart-subtotal" class="font-semibold">$0.00</span>
+    </div>
+    <button id="checkout-btn" type="button" class="w-full rounded-full bg-clay-600 hover:bg-clay-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 transition-colors" disabled>
+      Checkout
+    </button>
+  </div>
+</aside>
+
+<!-- ============ CUSTOMISATION MODAL ============ -->
+<div id="customise-overlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" aria-hidden="true">
+  <div id="customise-modal" class="hidden bg-white dark:bg-forest-900 rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto no-scrollbar animate-pop-in"
+    role="dialog" aria-modal="true" aria-labelledby="customise-heading">
+    <div class="flex items-center justify-between p-5 border-b border-forest-100 dark:border-forest-800">
+      <h2 id="customise-heading" class="font-display font-semibold text-lg">Customise your item</h2>
+      <button id="customise-close-btn" type="button" class="h-9 w-9 rounded-full hover:bg-forest-100 dark:hover:bg-forest-800 flex items-center justify-center" aria-label="Close customisation">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-5 space-y-5">
+      <p id="customise-item-name" class="font-semibold text-lg"></p>
+
+      <fieldset>
+        <legend class="text-sm font-semibold mb-2">Size</legend>
+        <div class="flex gap-2" id="customise-size-options">
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="size" value="0" class="peer sr-only" checked>
+            <span class="block text-center text-sm rounded-lg border border-forest-200 dark:border-forest-700 py-2 peer-checked:bg-forest-700 peer-checked:text-white peer-checked:border-forest-700 dark:peer-checked:bg-clay-600 dark:peer-checked:border-clay-600">Regular</span>
+          </label>
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="size" value="1.5" class="peer sr-only">
+            <span class="block text-center text-sm rounded-lg border border-forest-200 dark:border-forest-700 py-2 peer-checked:bg-forest-700 peer-checked:text-white peer-checked:border-forest-700 dark:peer-checked:bg-clay-600 dark:peer-checked:border-clay-600">Large (+$1.50)</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-semibold mb-2">Milk / Base</legend>
+        <div class="flex flex-wrap gap-2" id="customise-milk-options">
+          <label class="cursor-pointer">
+            <input type="radio" name="milk" value="0" class="peer sr-only" checked>
+            <span class="block text-sm rounded-lg border border-forest-200 dark:border-forest-700 px-3 py-2 peer-checked:bg-forest-700 peer-checked:text-white peer-checked:border-forest-700 dark:peer-checked:bg-clay-600 dark:peer-checked:border-clay-600">Full Cream</span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="milk" value="0.8" class="peer sr-only">
+            <span class="block text-sm rounded-lg border border-forest-200 dark:border-forest-700 px-3 py-2 peer-checked:bg-forest-700 peer-checked:text-white peer-checked:border-forest-700 dark:peer-checked:bg-clay-600 dark:peer-checked:border-clay-600">Oat (+$0.80)</span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="milk" value="0.8" class="peer sr-only">
+            <span class="block text-sm rounded-lg border border-forest-200 dark:border-forest-700 px-3 py-2 peer-checked:bg-forest-700 peer-checked:text-white peer-checked:border-forest-700 dark:peer-checked:bg-clay-600 dark:peer-checked:border-clay-600">Almond (+$0.80)</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-semibold mb-2">Extras</legend>
+        <div class="space-y-2" id="customise-extras-options">
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" value="1.0" class="rounded border-forest-300 text-forest-700 focus:ring-clay-500"> Extra shot / topping (+$1.00)
+          </label>
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" value="2.5" class="rounded border-forest-300 text-forest-700 focus:ring-clay-500"> Add side of avocado (+$2.50)
+          </label>
+        </div>
+      </fieldset>
+
+      <label for="customise-notes" class="block text-sm font-semibold">Special requests</label>
+      <textarea id="customise-notes" rows="2" placeholder="e.g. no chilli, gluten free bread"
+        class="w-full rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clay-500"></textarea>
+
+      <div class="flex items-center justify-between pt-2">
+        <div class="flex items-center gap-3">
+          <button type="button" id="customise-qty-minus" class="h-9 w-9 rounded-full border border-forest-200 dark:border-forest-700 flex items-center justify-center" aria-label="Decrease quantity">−</button>
+          <span id="customise-qty" class="w-6 text-center font-semibold">1</span>
+          <button type="button" id="customise-qty-plus" class="h-9 w-9 rounded-full border border-forest-200 dark:border-forest-700 flex items-center justify-center" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" id="customise-add-btn" class="rounded-full bg-clay-600 hover:bg-clay-700 text-white font-semibold px-6 py-2.5">
+          Add to cart · <span id="customise-total-price">$0.00</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GALLERY LIGHTBOX ============ -->
+<div id="lightbox-overlay" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button id="lightbox-close-btn" type="button" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Close image preview">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <figure class="max-w-3xl w-full">
+    <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-lg" />
+    <figcaption id="lightbox-caption" class="mt-3 text-center text-cream-100 text-sm"></figcaption>
+  </figure>
+</div>
+
+<!-- ============ LOYALTY SIGNUP MODAL ============ -->
+<div id="loyalty-overlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" aria-hidden="true">
+  <div id="loyalty-modal" class="hidden bg-white dark:bg-forest-900 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-pop-in" role="dialog" aria-modal="true" aria-labelledby="loyalty-heading">
+    <div class="bg-gradient-to-br from-forest-700 to-clay-600 p-6 text-cream-50 relative">
+      <button id="loyalty-close-btn" type="button" class="absolute top-4 right-4 h-8 w-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close loyalty signup">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h2 id="loyalty-heading" class="font-display font-bold text-2xl">Join Dandelion Rewards</h2>
+      <p class="mt-1 text-cream-100/90 text-sm">Sign up in 30 seconds. Get a free coffee on your first order.</p>
+    </div>
+
+    <div class="p-6">
+      <div id="loyalty-success" class="hidden text-center py-6" role="status" aria-live="assertive">
+        <svg class="h-14 w-14 mx-auto text-forest-600 dark:text-clay-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l2.25 2.25L15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <h3 class="mt-3 font-display font-semibold text-lg">Welcome to the club!</h3>
+        <p class="mt-1 text-sm text-forest-600 dark:text-cream-100/70">Check your inbox for your free coffee voucher.</p>
+      </div>
+
+      <form id="loyalty-form" class="space-y-4">
+        <div>
+          <label for="loyalty-name" class="block text-sm font-medium mb-1">Full name</label>
+          <input id="loyalty-name" type="text" required autocomplete="name"
+            class="w-full rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clay-500" />
+        </div>
+        <div>
+          <label for="loyalty-email" class="block text-sm font-medium mb-1">Email</label>
+          <input id="loyalty-email" type="email" required autocomplete="email"
+            class="w-full rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clay-500" />
+        </div>
+        <div>
+          <label for="loyalty-phone" class="block text-sm font-medium mb-1">Mobile number</label>
+          <input id="loyalty-phone" type="tel" required autocomplete="tel"
+            class="w-full rounded-lg border border-forest-200 dark:border-forest-700 bg-cream-50 dark:bg-forest-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clay-500" />
+        </div>
+        <label class="flex items-start gap-2 text-xs text-forest-600 dark:text-cream-100/70">
+          <input type="checkbox" required class="mt-0.5 rounded border-forest-300 text-forest-700 focus:ring-clay-500">
+          I'd like to receive offers and updates from Dandelion Lounge &amp; Eatery.
+        </label>
+        <button type="submit" class="w-full rounded-full bg-clay-600 hover:bg-clay-700 text-white font-semibold py-3 transition-colors">Sign Up Free</button>
+        <p class="text-center text-xs text-forest-500 dark:text-cream-100/50">No spam. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="hidden fixed z-[60] bottom-5 left-1/2 -translate-x-1/2 bg-forest-900 dark:bg-clay-600 text-cream-50 text-sm font-medium px-5 py-3 rounded-full shadow-xl" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- Utility: toast ---------------- */
+  let toastTimer;
+  window.showToast = function (message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+  };
+
+  /* ---------------- Focus trap helper ---------------- */
+  function trapFocus(container) {
+    const focusable = container.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    container.addEventListener('keydown', function handler(e) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ---------------- Dark mode ---------------- */
+  const themeToggle = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  function applyTheme(theme) {
+    root.classList.toggle('dark', theme === 'dark');
+    themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
+  const storedTheme = localStorage.getItem('dandelion-theme');
+  applyTheme(storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeToggle.addEventListener('click', () => {
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('dandelion-theme', next);
+  });
+
+  /* ---------------- Mobile menu ---------------- */
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconHamburger = document.getElementById('icon-hamburger');
+  const iconClose = document.getElementById('icon-close');
+  mobileBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+    iconHamburger.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      iconHamburger.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+
+  /* ---------------- Scroll reveal ---------------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ---------------- Menu category tabs ---------------- */
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('bg-white', 'dark:bg-forest-700', 'text-forest-900', 'dark:text-cream-50', 'shadow-sm');
+        t.classList.add('text-forest-700', 'dark:text-cream-100/80');
+      });
+      tab.setAttribute('aria-selected', 'true');
+      tab.classList.add('bg-white', 'dark:bg-forest-700', 'text-forest-900', 'dark:text-cream-50', 'shadow-sm');
+      tab.classList.remove('text-forest-700', 'dark:text-cream-100/80');
+
+      const category = tab.dataset.category;
+      panels.forEach(panel => panel.classList.toggle('hidden', panel.id !== `panel-${category}`));
+    });
+  });
+
+  /* ---------------- Cart ---------------- */
+  let cart = [];
+  const cartItemsEl = document.getElementById('cart-items');
+  const cartEmptyMsg = document.getElementById('cart-empty-msg');
+  const cartSubtotalEl = document.getElementById('cart-subtotal');
+  const cartBadge = document.getElementById('cart-badge');
+  const cartOpenBtn = document.getElementById('cart-open-btn');
+  const cartDrawer = document.getElementById('cart-drawer');
+  const cartOverlay = document.getElementById('cart-overlay');
+  const checkoutBtn = document.getElementById('checkout-btn');
+  const cartFab = document.getElementById('cart-fab');
+  const cartFabCount = document.getElementById('cart-fab-count');
+  const cartFabTotal = document.getElementById('cart-fab-total');
+
+  function fmt(n) { return '$' + n.toFixed(2); }
+
+  function renderCart() {
+    cartItemsEl.querySelectorAll('.cart-line').forEach(el => el.remove());
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    const subtotal = cart.reduce((s, i) => s + i.qty * i.unitPrice, 0);
+
+    cartEmptyMsg.classList.toggle('hidden', cart.length > 0);
+
+    cart.forEach((item, idx) => {
+      const line = document.createElement('div');
+      line.className = 'cart-line flex gap-3 items-start border-b border-forest-100 dark:border-forest-800 pb-4';
+      line.innerHTML = `
+        <div class="flex-1">
+          <p class="font-semibold text-sm">${item.name}</p>
+          ${item.optionsLabel ? `<p class="text-xs text-forest-500 dark:text-cream-100/50 mt-0.5">${item.optionsLabel}</p>` : ''}
+          <div class="mt-2 flex items-center gap-2">
+            <button type="button" class="cart-qty-minus h-7 w-7 rounded-full border border-forest-200 dark:border-forest-700 flex items-center justify-center text-sm" aria-label="Decrease quantity of ${item.name}">−</button>
+            <span class="text-sm w-5 text-center">${item.qty}</span>
+            <button type="button" class="cart-qty-plus h-7 w-7 rounded-full border border-forest-200 dark:border-forest-700 flex items-center justify-center text-sm" aria-label="Increase quantity of ${item.name}">+</button>
+            <button type="button" class="cart-remove ml-auto text-xs text-clay-600 dark:text-clay-400 hover:underline" aria-label="Remove ${item.name} from cart">Remove</button>
+          </div>
+        </div>
+        <span class="font-semibold text-sm whitespace-nowrap">${fmt(item.unitPrice * item.qty)}</span>
+      `;
+      line.querySelector('.cart-qty-plus').addEventListener('click', () => { cart[idx].qty++; renderCart(); });
+      line.querySelector('.cart-qty-minus').addEventListener('click', () => {
+        cart[idx].qty--;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        renderCart();
+      });
+      line.querySelector('.cart-remove').addEventListener('click', () => { cart.splice(idx, 1); renderCart(); });
+      cartItemsEl.appendChild(line);
+    });
+
+    cartSubtotalEl.textContent = fmt(subtotal);
+    cartBadge.textContent = String(totalQty);
+    cartOpenBtn.setAttribute('aria-label', `Open cart, ${totalQty} item${totalQty === 1 ? '' : 's'}`);
+    checkoutBtn.disabled = cart.length === 0;
+
+    cartFab.classList.toggle('hidden', totalQty === 0);
+    cartFab.classList.toggle('flex', totalQty > 0);
+    cartFabCount.textContent = `${totalQty} item${totalQty === 1 ? '' : 's'}`;
+    cartFabTotal.textContent = fmt(subtotal);
+  }
+
+  function addToCart(item) {
+    const existing = cart.find(c => c.key === item.key);
+    if (existing) { existing.qty += item.qty; }
+    else { cart.push(item); }
+    renderCart();
+    showToast(`${item.name} added to cart`);
+  }
+
+  function openCart() {
+    cartOverlay.classList.remove('hidden');
+    cartDrawer.classList.remove('hidden');
+    requestAnimationFrame(() => cartDrawer.classList.remove('translate-x-full'));
+    trapFocus(cartDrawer);
+    document.getElementById('cart-close-btn').focus();
+  }
+  function closeCart() {
+    cartDrawer.classList.add('translate-x-full');
+    setTimeout(() => { cartDrawer.classList.add('hidden'); cartOverlay.classList.add('hidden'); }, 300);
+  }
+  cartOpenBtn.addEventListener('click', openCart);
+  cartFab.addEventListener('click', openCart);
+  document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', closeCart);
+  checkoutBtn.addEventListener('click', () => {
+    showToast('Redirecting to secure checkout... (demo)');
+  });
+
+  /* ---------------- Customisation modal ---------------- */
+  const customiseOverlay = document.getElementById('customise-overlay');
+  const customiseModal = document.getElementById('customise-modal');
+  const customiseItemName = document.getElementById('customise-item-name');
+  const customiseTotalPrice = document.getElementById('customise-total-price');
+  const customiseQtyEl = document.getElementById('customise-qty');
+  let customiseState = { id: '', name: '', basePrice: 0, qty: 1 };
+
+  function calcCustomiseTotal() {
+    const size = parseFloat(customiseModal.querySelector('input[name="size"]:checked').value) || 0;
+    const milk = parseFloat(customiseModal.querySelector('input[name="milk"]:checked').value) || 0;
+    let extras = 0;
+    customiseModal.querySelectorAll('#customise-extras-options input:checked').forEach(cb => extras += parseFloat(cb.value));
+    const unit = customiseState.basePrice + size + milk + extras;
+    customiseTotalPrice.textContent = fmt(unit * customiseState.qty);
+    return unit;
+  }
+
+  function openCustomise(btn) {
+    customiseState = { id: btn.dataset.id, name: btn.dataset.name, basePrice: parseFloat(btn.dataset.price), qty: 1 };
+    customiseItemName.textContent = `${btn.dataset.name} — ${fmt(customiseState.basePrice)}`;
+    customiseQtyEl.textContent = '1';
+    customiseModal.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((el, i) => {
+      if (el.type === 'radio') el.checked = i === 0 || el.closest('fieldset').querySelector('input:checked') === null && false;
+    });
+    // reset to first option per group and uncheck extras
+    customiseModal.querySelectorAll('fieldset').forEach(fs => {
+      const radios = fs.querySelectorAll('input[type="radio"]');
+      if (radios.length) radios[0].checked = true;
+      fs.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    });
+    document.getElementById('customise-notes').value = '';
+    calcCustomiseTotal();
+    customiseOverlay.classList.remove('hidden');
+    customiseModal.classList.remove('hidden');
+    trapFocus(customiseModal);
+    document.getElementById('customise-close-btn').focus();
+  }
+  function closeCustomise() {
+    customiseOverlay.classList.add('hidden');
+    customiseModal.classList.add('hidden');
+  }
+  document.getElementById('customise-close-btn').addEventListener('click', closeCustomise);
+  customiseOverlay.addEventListener('click', (e) => { if (e.target === customiseOverlay) closeCustomise(); });
+  customiseModal.addEventListener('change', calcCustomiseTotal);
+  document.getElementById('customise-qty-plus').addEventListener('click', () => { customiseState.qty++; customiseQtyEl.textContent = customiseState.qty; calcCustomiseTotal(); });
+  document.getElementById('customise-qty-minus').addEventListener('click', () => {
+    if (customiseState.qty > 1) customiseState.qty--;
+    customiseQtyEl.textContent = customiseState.qty;
+    calcCustomiseTotal();
+  });
+  document.getElementById('customise-add-btn').addEventListener('click', () => {
+    const unit = calcCustomiseTotal();
+    const sizeLabel = customiseModal.querySelector('input[name="size"]:checked').nextElementSibling.textContent.trim();
+    const milkLabel = customiseModal.querySelector('input[name="milk"]:checked').nextElementSibling.textContent.trim();
+    const extrasLabels = Array.from(customiseModal.querySelectorAll('#customise-extras-options input:checked'))
+      .map(cb => cb.parentElement.textContent.trim());
+    const optionsLabel = [sizeLabel, milkLabel, ...extrasLabels].join(' · ');
+    addToCart({
+      key: customiseState.id + '|' + optionsLabel,
+      name: customiseState.name,
+      unitPrice: unit,
+      qty: customiseState.qty,
+      optionsLabel,
+    });
+    closeCustomise();
+  });
+
+  document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.customisable === 'true') {
+        openCustomise(btn);
+      } else {
+        addToCart({
+          key: btn.dataset.id,
+          name: btn.dataset.name,
+          unitPrice: parseFloat(btn.dataset.price),
+          qty: 1,
+          optionsLabel: '',
+        });
+      }
+    });
+  });
+
+  /* ---------------- Gallery lightbox ---------------- */
+  const lightboxOverlay = document.getElementById('lightbox-overlay');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  document.querySelectorAll('.gallery-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      lightboxImg.src = img.src.replace(/\d+x\d+/, '1200x900');
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = btn.dataset.caption || '';
+      lightboxOverlay.classList.remove('hidden');
+      document.getElementById('lightbox-close-btn').focus();
+    });
+  });
+  function closeLightbox() { lightboxOverlay.classList.add('hidden'); }
+  document.getElementById('lightbox-close-btn').addEventListener('click', closeLightbox);
+  lightboxOverlay.addEventListener('click', (e) => { if (e.target === lightboxOverlay) closeLightbox(); });
+
+  /* ---------------- Testimonials carousel ---------------- */
+  const slidesWrap = document.getElementById('testimonial-slides');
+  const slides = slidesWrap.children;
+  const dotsWrap = document.getElementById('testimonial-dots');
+  let current = 0;
+  let autoplayTimer;
+
+  for (let i = 0; i < slides.length; i++) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'h-2.5 w-2.5 rounded-full bg-forest-300 dark:bg-forest-700 aria-selected:bg-clay-600';
+    dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsWrap.appendChild(dot);
+  }
+  function updateDots() {
+    Array.from(dotsWrap.children).forEach((d, i) => {
+      d.setAttribute('aria-selected', String(i === current));
+      d.classList.toggle('bg-clay-600', i === current);
+      d.classList.toggle('bg-forest-300', i !== current);
+    });
+  }
+  function goToSlide(i) {
+    current = (i + slides.length) % slides.length;
+    slidesWrap.style.transform = `translateX(-${current * 100}%)`;
+    updateDots();
+  }
+  function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(() => goToSlide(current + 1), 6000);
+  }
+  document.getElementById('testimonial-prev').addEventListener('click', () => { goToSlide(current - 1); resetAutoplay(); });
+  document.getElementById('testimonial-next').addEventListener('click', () => { goToSlide(current + 1); resetAutoplay(); });
+  const testimonialSection = document.getElementById('testimonials');
+  testimonialSection.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
+  testimonialSection.addEventListener('mouseleave', resetAutoplay);
+  updateDots();
+  resetAutoplay();
+
+  /* ---------------- Reservation calendar ---------------- */
+  const calGrid = document.getElementById('cal-grid');
+  const calMonthLabel = document.getElementById('cal-month-label');
+  const calSelectedDate = document.getElementById('cal-selected-date');
+  const timeSlotsWrap = document.getElementById('time-slots');
+  const selectedDatetimeLabel = document.getElementById('selected-datetime-label');
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  let viewDate = new Date();
+  viewDate.setDate(1);
+  let selectedDate = null;
+  let selectedTime = null;
+
+  function pseudoRandomAvailability(dateKey) {
+    // Deterministic pseudo-random slot availability placeholder for demo purposes.
+    let hash = 0;
+    for (let i = 0; i < dateKey.length; i++) hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
+    return hash;
+  }
+
+  function renderCalendar() {
+    calGrid.innerHTML = '';
+    calMonthLabel.textContent = `${monthNames[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+
+    const year = viewDate.getFullYear(), month = viewDate.getMonth();
+    const firstDay = new Date(year, month, 1);
+    let startOffset = firstDay.getDay() - 1; // Monday-start
+    if (startOffset < 0) startOffset = 6;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    for (let i = 0; i < startOffset; i++) {
+      calGrid.appendChild(document.createElement('div'));
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cellDate = new Date(year, month, d);
+      const dateKey = cellDate.toISOString().slice(0, 10);
+      const isPast = cellDate < today;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(d);
+      btn.setAttribute('role', 'gridcell');
+      btn.disabled = isPast;
+      const isToday = cellDate.getTime() === today.getTime();
+      const isSelected = selectedDate === dateKey;
+
+      btn.className = [
+        'h-10 rounded-lg text-sm font-medium transition-colors',
+        isPast ? 'text-forest-300 dark:text-forest-700 cursor-not-allowed' : 'hover:bg-forest-100 dark:hover:bg-forest-800 cursor-pointer',
+        isToday && !isSelected ? 'ring-1 ring-clay-400' : '',
+        isSelected ? 'bg-clay-600 text-white hover:bg-clay-600' : '',
+      ].join(' ');
+      btn.setAttribute('aria-label', cellDate.toDateString() + (isPast ? ' (unavailable)' : ''));
+
+      if (!isPast) {
+        btn.addEventListener('click', () => {
+          selectedDate = dateKey;
+          selectedTime = null;
+          renderCalendar();
+          renderTimeSlots(dateKey, cellDate);
+        });
+      }
+      calGrid.appendChild(btn);
+    }
+  }
+
+  function renderTimeSlots(dateKey, dateObj) {
+    calSelectedDate.textContent = '— ' + dateObj.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+    timeSlotsWrap.innerHTML = '';
+    const hash = pseudoRandomAvailability(dateKey);
+    const allSlots = ['9:00 AM','10:30 AM','12:00 PM','1:30 PM','3:00 PM','5:30 PM','7:00 PM','8:30 PM'];
+    let anyAvailable = false;
+
+    allSlots.forEach((slot, idx) => {
+      const isAvailable = ((hash >> idx) & 1) === 0 || idx % 3 === 0;
+      if (isAvailable) anyAvailable = true;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = slot;
+      btn.disabled = !isAvailable;
+      btn.className = [
+        'px-3.5 py-2 rounded-full text-sm font-medium border transition-colors',
+        !isAvailable ? 'border-forest-100 dark:border-forest-800 text-forest-300 dark:text-forest-700 line-through cursor-not-allowed' :
+          (selectedTime === slot ? 'bg-clay-600 border-clay-600 text-white' : 'border-forest-200 dark:border-forest-700 hover:bg-forest-100 dark:hover:bg-forest-800'),
+      ].join(' ');
+      if (isAvailable) {
+        btn.addEventListener('click', () => {
+          selectedTime = slot;
+          renderTimeSlots(dateKey, dateObj);
+        });
+      }
+      timeSlotsWrap.appendChild(btn);
+    });
+
+    if (!anyAvailable) {
+      const p = document.createElement('p');
+      p.className = 'text-sm text-forest-500 dark:text-cream-100/50';
+      p.textContent = 'No tables available this day — please try another date.';
+      timeSlotsWrap.appendChild(p);
+    }
+    updateSelectedLabel(dateObj);
+  }
+
+  function updateSelectedLabel(dateObj) {
+    if (selectedDate && selectedTime) {
+      selectedDatetimeLabel.textContent = `${dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} at ${selectedTime}`;
+    } else {
+      selectedDatetimeLabel.textContent = 'no date/time chosen yet';
+    }
+  }
+
+  document.getElementById('cal-prev').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() - 1);
+    renderCalendar();
+  });
+  document.getElementById('cal-next').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() + 1);
+    renderCalendar();
+  });
+  renderCalendar();
+
+  /* ---------------- Guest stepper ---------------- */
+  const guestsInput = document.getElementById('res-guests');
+  document.getElementById('guests-plus').addEventListener('click', () => {
+    guestsInput.value = Math.min(12, parseInt(guestsInput.value, 10) + 1);
+  });
+  document.getElementById('guests-minus').addEventListener('click', () => {
+    guestsInput.value = Math.max(1, parseInt(guestsInput.value, 10) - 1);
+  });
+
+  /* ---------------- Reservation form ---------------- */
+  const reservationForm = document.getElementById('reservation-form');
+  const reservationFields = document.getElementById('reservation-fields');
+  const reservationSuccess = document.getElementById('reservation-success');
+  const reservationSummary = document.getElementById('reservation-summary');
+
+  reservationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    ['res-name', 'res-email', 'res-phone'].forEach(id => {
+      const input = document.getElementById(id);
+      const errorEl = input.closest('div').querySelector('.field-error');
+      if (!input.value.trim() || (input.type === 'email' && !input.value.includes('@'))) {
+        valid = false;
+        input.classList.add('ring-2', 'ring-red-500');
+        errorEl.textContent = 'This field is required.';
+        errorEl.classList.remove('hidden');
+      } else {
+        input.classList.remove('ring-2', 'ring-red-500');
+        errorEl.classList.add('hidden');
+      }
+    });
+    if (!selectedDate || !selectedTime) {
+      valid = false;
+      showToast('Please select a date and time.');
+    }
+    if (!valid) return;
+
+    const name = document.getElementById('res-name').value.trim();
+    const guests = guestsInput.value;
+    const dateLabel = new Date(selectedDate).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    reservationSummary.textContent = `${name}, table for ${guests} on ${dateLabel} at ${selectedTime}. A confirmation has been sent to your email.`;
+    reservationFields.classList.add('hidden');
+    reservationSuccess.classList.remove('hidden');
+  });
+
+  document.getElementById('reservation-reset').addEventListener('click', () => {
+    reservationForm.reset();
+    guestsInput.value = 2;
+    selectedDate = null;
+    selectedTime = null;
+    renderCalendar();
+    timeSlotsWrap.innerHTML = '<p class="text-sm text-forest-500 dark:text-cream-100/50">Select a date to see available times.</p>';
+    calSelectedDate.textContent = '';
+    selectedDatetimeLabel.textContent = 'no date/time chosen yet';
+    reservationSuccess.classList.add('hidden');
+    reservationFields.classList.remove('hidden');
+  });
+
+  /* ---------------- Loyalty modal ---------------- */
+  const loyaltyOverlay = document.getElementById('loyalty-overlay');
+  const loyaltyModal = document.getElementById('loyalty-modal');
+  const loyaltyForm = document.getElementById('loyalty-form');
+  const loyaltySuccess = document.getElementById('loyalty-success');
+  let lastFocusedEl = null;
+
+  function openLoyalty() {
+    lastFocusedEl = document.activeElement;
+    loyaltyOverlay.classList.remove('hidden');
+    loyaltyModal.classList.remove('hidden');
+    trapFocus(loyaltyModal);
+    document.getElementById('loyalty-name').focus();
+  }
+  function closeLoyalty() {
+    loyaltyOverlay.classList.add('hidden');
+    loyaltyModal.classList.add('hidden');
+    if (lastFocusedEl) lastFocusedEl.focus();
+    localStorage.setItem('dandelion-loyalty-seen', '1');
+  }
+  document.querySelectorAll('[data-open-loyalty]').forEach(btn => btn.addEventListener('click', openLoyalty));
+  document.getElementById('loyalty-close-btn').addEventListener('click', closeLoyalty);
+  loyaltyOverlay.addEventListener('click', (e) => { if (e.target === loyaltyOverlay) closeLoyalty(); });
+  loyaltyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    loyaltyForm.classList.add('hidden');
+    loyaltySuccess.classList.remove('hidden');
+    localStorage.setItem('dandelion-loyalty-seen', '1');
+    setTimeout(() => {
+      closeLoyalty();
+      loyaltyForm.reset();
+      loyaltyForm.classList.remove('hidden');
+      loyaltySuccess.classList.add('hidden');
+    }, 2200);
+  });
+
+  // Auto-prompt loyalty signup once per visitor, after a short delay
+  if (!localStorage.getItem('dandelion-loyalty-seen')) {
+    setTimeout(() => {
+      if (loyaltyModal.classList.contains('hidden')) openLoyalty();
+    }, 15000);
+  }
+
+  /* ---------------- Escape key closes any open overlay ---------------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!cartDrawer.classList.contains('hidden')) closeCart();
+    if (!customiseModal.classList.contains('hidden')) closeCustomise();
+    if (!lightboxOverlay.classList.contains('hidden')) closeLightbox();
+    if (!loyaltyModal.classList.contains('hidden')) closeLoyalty();
+  });
+
+  /* ---------------- Footer year ---------------- */
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  renderCart();
+})();
+</script>
+
+</body>
+</html>
